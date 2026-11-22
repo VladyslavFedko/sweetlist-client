@@ -1,4 +1,45 @@
 export { RecipeCard } from './ui/RecipeCard';
-export { recipeApi, useListRecipesQuery } from './api/recipeApi';
-export { formatDuration } from './lib/format';
-export type { RecipeSummary, RecipeTag, ListRecipesParams } from './model/types';
+export {
+  recipeApi,
+  useListRecipesQuery,
+  useGetRecipeQuery,
+  useGetSharedRecipeQuery,
+  useCreateRecipeMutation,
+  useUpdateRecipeMutation,
+  useDeleteRecipeMutation,
+  useUploadRecipePhotoMutation,
+  useDeleteRecipePhotoMutation,
+  useCreateShareLinkMutation,
+  useRevokeShareLinkMutation,
+  useListSharesQuery,
+  useShareRecipeMutation,
+  useRevokeShareMutation,
+  useLeaveShareMutation,
+} from './api/recipeApi';
+export { formatDuration, formatAmount } from './lib/format';
+export {
+  INGREDIENT_UNITS,
+  INGREDIENT_CATEGORIES,
+  SERVINGS_UNITS,
+} from './model/types';
+export type {
+  Ingredient,
+  IngredientCategory,
+  IngredientInput,
+  IngredientUnit,
+  ListRecipesParams,
+  RecipeAccess,
+  RecipeAuthor,
+  RecipeDetail,
+  RecipePayload,
+  RecipeScope,
+  RecipeShare,
+  RecipeSort,
+  RecipeStep,
+  RecipeSummary,
+  RecipeTag,
+  ServingsUnit,
+  ShareLink,
+  StepInput,
+  StorageMode,
+} from './model/types';

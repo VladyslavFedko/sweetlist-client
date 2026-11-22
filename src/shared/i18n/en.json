@@ -1,6 +1,9 @@
 {
   "common": {
-    "appName": "SweetList"
+    "appName": "SweetList",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel"
   },
   "lang": {
     "uk": "Українська",
@@ -44,13 +47,26 @@
     "nameMax": "At most 100 characters",
     "passwordMin": "Password must be at least 4 characters",
     "passwordMax": "Password must be at most 72 characters",
-    "passwordsMismatch": "Passwords do not match. Repeat the password."
+    "passwordsMismatch": "Passwords do not match. Repeat the password.",
+    "max120": "At most 120 characters",
+    "max1000": "At most 1000 characters",
+    "max2000": "At most 2000 characters",
+    "timeTooLong": "Time is too long",
+    "servings": "Enter a whole number from 1 to 1000",
+    "tooManyTags": "At most 10 tags",
+    "positiveNumber": "Enter a number greater than zero",
+    "addIngredient": "Add at least one ingredient",
+    "addStep": "Add at least one step"
   },
   "errors": {
     "EMAIL_TAKEN": "An account with this email already exists",
     "USERNAME_TAKEN": "This username is already taken",
     "NETWORK_ERROR": "Can’t reach the server. Please try again.",
-    "UNKNOWN": "Something went wrong. Please try again."
+    "UNKNOWN": "Something went wrong. Please try again.",
+    "PREMIUM_REQUIRED": "This feature requires Premium",
+    "NOT_FOUND": "Not found",
+    "HTTP_404": "Not found",
+    "HTTP_403": "You don’t have permission to do this"
   },
   "nav": {
     "home": "Home",
@@ -92,15 +108,195 @@
       "portions_other": "{{count}} portions",
       "pieces_one": "{{count}} piece",
       "pieces_other": "{{count}} pieces"
-    }
+    },
+    "storage": {
+      "cloud": "In the cloud",
+      "local": "Local"
+    },
+    "restNote": "{{prep}} of work + {{rest}} of resting.",
+    "ingredients": "Ingredients",
+    "steps": "Method",
+    "back": "Back to recipes",
+    "backToRecipe": "Back to recipe",
+    "edit": "Edit",
+    "share": "Share",
+    "delete": "Delete",
+    "leave": "Remove from received",
+    "notFound": "Couldn’t load the recipe.",
+    "by": "By {{name}}"
   },
   "time": {
     "hours": "{{count}} h",
-    "minutes": "{{count}} min"
+    "minutes": "{{count}} min",
+    "hoursUnit": "h",
+    "minutesUnit": "min"
   },
   "comingSoon": {
     "title": "Coming soon",
     "text": "This section is still in development.",
     "back": "Back to home"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "l",
+    "pcs": "pcs",
+    "tsp": "tsp",
+    "tbsp": "tbsp",
+    "pinch": "pinch"
+  },
+  "categories": {
+    "dairy": "Dairy",
+    "dry": "Dry goods",
+    "eggs": "Eggs",
+    "other": "Other"
+  },
+  "recipes": {
+    "title": "Recipes",
+    "subtitle": "All your sweet ideas",
+    "tabs": {
+      "mine": "Mine",
+      "received": "Received",
+      "catalog": "Catalogue"
+    },
+    "sortLabel": "Sort by",
+    "sort": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "title": "By title",
+      "time": "By time"
+    },
+    "tags": "Tags",
+    "empty": {
+      "mine": "You have no recipes yet",
+      "received": "Recipes shared with you will appear here",
+      "catalog": "No recipes in the catalogue yet"
+    },
+    "premiumTitle": "The catalogue is a Premium feature",
+    "premiumText": "Browse recipes published by other confectioners with a Premium subscription.",
+    "pagination": "Pages",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{total}}"
+  },
+  "shopping": {
+    "title": "Shopping list",
+    "subtitle": "Everything you need for your desserts, in one place.",
+    "addToList": "Add to list",
+    "removeFromList": "Remove from list",
+    "inList": "In list",
+    "markBought": "Mark as bought: {{name}}",
+    "editQuantity": "Edit quantity",
+    "resetQuantity": "Reset to the calculated quantity",
+    "editServings": "Edit servings",
+    "viewRecipes": "By recipe",
+    "viewProducts": "By product",
+    "boughtOf": "{{done}} of {{total}} bought",
+    "summaryTitle": "Your list",
+    "summaryRecipes": "Recipes",
+    "summaryProducts": "Products",
+    "summaryBought": "Bought",
+    "summaryRemaining": "Remaining",
+    "progress": "Shopping progress",
+    "confirm": "Confirm",
+    "confirmed": "Confirmed",
+    "confirmedTitle": "List confirmed!",
+    "confirmedText": "You’re all set to shop. You can keep ticking off bought items.",
+    "confirmedOk": "Great",
+    "clear": "Clear",
+    "clearTitle": "Clear the list?",
+    "clearText": "All recipes and ticks will be removed from the shopping list. The recipes themselves stay.",
+    "emptyTitle": "Your shopping list is empty",
+    "emptyText": "Add recipes from your book and we’ll total up all the products.",
+    "emptyCta": "Choose recipes",
+    "reassurance": "Your recipes are safe — the list only collects products from them.",
+    "loadError": "Couldn’t load the shopping list.",
+    "dockLabel": "In list:",
+    "openList": "Open list",
+    "counts": {
+      "recipes_one": "{{count}} recipe",
+      "recipes_other": "{{count}} recipes",
+      "products_one": "{{count}} product",
+      "products_other": "{{count}} products"
+    }
+  },
+  "editor": {
+    "createTitle": "Create recipe",
+    "createSubtitle": "Add ingredients, steps and a photo — we’ll do the rest.",
+    "editTitle": "Edit recipe",
+    "editSubtitle": "Change what you need — everything is saved together.",
+    "basics": "About the recipe",
+    "title": "Title",
+    "titlePlaceholder": "e.g. “Napoleon cake”",
+    "description": "Description",
+    "descriptionPlaceholder": "A few words about the dessert",
+    "prepTime": "Preparation time",
+    "restTime": "Resting time",
+    "servings": "Amount",
+    "servingsUnit": "Unit",
+    "servingsUnits": {
+      "portions": "portions",
+      "pieces": "pieces"
+    },
+    "tags": "Tags",
+    "tagsPlaceholder": "Add a tag and press Enter",
+    "removeTag": "Remove tag {{name}}",
+    "photo": "Photo",
+    "addPhoto": "Add photo",
+    "changePhoto": "Change photo",
+    "removePhoto": "Remove",
+    "photoHint": "JPG, PNG or WebP, up to 10 MB.",
+    "photoFailed": "The recipe was saved, but the photo couldn’t be uploaded.",
+    "storage": "Storage",
+    "storageHint": {
+      "cloud": "Available on all your devices.",
+      "local": "Only on this device."
+    },
+    "publish": "Publish to the catalogue",
+    "publishHint": "Other Premium users will be able to view this recipe.",
+    "publishPremium": "Publishing requires Premium.",
+    "ingredients": "Ingredients",
+    "ingredientName": "Name",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "category": "Category",
+    "addIngredient": "Add ingredient",
+    "removeIngredient": "Remove ingredient",
+    "steps": "Steps",
+    "stepTitle": "Step title",
+    "stepInstruction": "What to do",
+    "addStep": "Add step",
+    "removeStep": "Remove step",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "saveRecipe": "Save recipe",
+    "saveChanges": "Save changes"
+  },
+  "deleteRecipe": {
+    "title": "Delete recipe?",
+    "text": "“{{title}}” will be deleted permanently, along with its entry in the shopping list.",
+    "confirm": "Delete",
+    "deleted": "Recipe deleted"
+  },
+  "share": {
+    "title": "Share recipe",
+    "subtitle": "Send a link or give a specific person access.",
+    "linkLabel": "View-only link",
+    "createLink": "Create link",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "copyFailed": "Couldn’t copy the link",
+    "disableLink": "Turn off the link",
+    "linkHint": "Anyone with the link can view the recipe without an account.",
+    "personLabel": "Give a person access",
+    "personPlaceholder": "Email or @username",
+    "grant": "Give access",
+    "shared": "Access granted",
+    "userNotFound": "User not found",
+    "people": "People with access",
+    "revoke": "Remove access: {{name}}",
+    "linkInvalidTitle": "This link is no longer valid",
+    "linkInvalidText": "The author may have turned off access to this recipe."
   }
 }

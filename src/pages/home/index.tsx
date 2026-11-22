@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { selectUser } from '@/entities/session';
 import { SearchBar } from '@/features/search-recipes';
 import { RecipeLibrary } from '@/widgets/recipe-library';
+import { ShoppingDock } from '@/widgets/shopping-dock';
 
 export function HomePage() {
   const { t } = useTranslation();
@@ -12,7 +13,7 @@ export function HomePage() {
   const firstName = user?.name.trim().split(/\s+/)[0] ?? '';
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 pb-20">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <h1 className="text-[32px] font-extrabold leading-10 text-ink">{t('home.greeting', { name: firstName })}</h1>
@@ -21,6 +22,7 @@ export function HomePage() {
         <SearchBar value={query} onChange={setQuery} />
       </div>
       <RecipeLibrary query={query} />
+      <ShoppingDock />
     </div>
   );
 }

@@ -7,7 +7,6 @@ React + TypeScript front-end for the SweetList API (`sweetlist-server`, branch `
 ## Run
 
 ```bash
-cp .env.example .env        # VITE_API_URL=http://localhost:5000
 npm install
 npm run dev                 # http://localhost:3000
 ```

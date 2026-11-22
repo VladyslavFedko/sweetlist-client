@@ -4,13 +4,16 @@ import { store } from './store';
 import { router } from './router';
 import { ThemeSync } from './providers/ThemeSync';
 import { SessionBootstrap } from './providers/SessionBootstrap';
+import { ToastProvider } from '@/shared/ui/Toast';
 
 export function App() {
   return (
     <Provider store={store}>
       <SessionBootstrap>
-        <ThemeSync />
-        <RouterProvider router={router} />
+        <ToastProvider>
+          <ThemeSync />
+          <RouterProvider router={router} />
+        </ToastProvider>
       </SessionBootstrap>
     </Provider>
   );

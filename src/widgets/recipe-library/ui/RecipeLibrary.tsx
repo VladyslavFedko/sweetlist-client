@@ -5,6 +5,7 @@ import { RecipeCard, useListRecipesQuery } from '@/entities/recipe';
 import { useDebouncedValue } from '@/shared/lib/useDebouncedValue';
 import { Button } from '@/shared/ui/Button';
 import { Chip } from '@/shared/ui/Chip';
+import { InListBadge, ShoppingToggle, useShoppingMembership } from '@/features/shopping-toggle';
 
 const addLink =
   'inline-flex h-12 items-center justify-center rounded-r12 bg-accent px-5 text-base font-bold text-ink-onAccent hover:bg-accent-pressed';
@@ -36,6 +37,7 @@ export function RecipeLibrary({ query }: { query: string }) {
   const { t } = useTranslation();
   const debounced = useDebouncedValue(query.trim());
   const [activeTag, setActiveTag] = useState<string | null>(null);
+  const inList = useShoppingMembership();
 
   // Backend page size is capped at 50; the tag filter is applied client-side on that page.
   const { data, isLoading, isFetching, isError, refetch } = useListRecipesQuery({
@@ -104,9 +106,18 @@ export function RecipeLibrary({ query }: { query: string }) {
 
       {visible.length > 0 && (
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
-          ))}
+          {visible.map((recipe) => {
+            const listed = inList.has(recipe.id);
+            return (
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                selected={listed}
+                badge={listed ? <InListBadge /> : undefined}
+                photoAction={<ShoppingToggle recipeId={recipe.id} inList={listed} />}
+              />
+            );
+          })}
           <InviteCard />
         </div>
       )}

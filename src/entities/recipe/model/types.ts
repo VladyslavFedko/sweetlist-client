@@ -1,3 +1,15 @@
+export const INGREDIENT_UNITS = ['g', 'kg', 'ml', 'l', 'pcs', 'tsp', 'tbsp', 'pinch'] as const;
+export const INGREDIENT_CATEGORIES = ['dairy', 'dry', 'eggs', 'other'] as const;
+export const SERVINGS_UNITS = ['portions', 'pieces'] as const;
+
+export type IngredientUnit = (typeof INGREDIENT_UNITS)[number];
+export type IngredientCategory = (typeof INGREDIENT_CATEGORIES)[number];
+export type ServingsUnit = (typeof SERVINGS_UNITS)[number];
+export type StorageMode = 'local' | 'cloud';
+export type RecipeAccess = 'owner' | 'shared' | 'catalog';
+export type RecipeScope = 'mine' | 'received' | 'catalog';
+export type RecipeSort = 'newest' | 'oldest' | 'title' | 'time';
+
 export interface RecipeTag {
   id: string;
   name: string;
@@ -10,9 +22,21 @@ export interface RecipeAuthor {
   avatarUrl: string | null;
 }
 
-export type RecipeAccess = 'owner' | 'shared' | 'catalog';
-export type ServingsUnit = 'portions' | 'pieces';
-export type RecipeScope = 'mine' | 'received' | 'catalog';
+export interface Ingredient {
+  id: string;
+  name: string;
+  quantity: number;
+  unit: IngredientUnit;
+  category: IngredientCategory;
+  position: number;
+}
+
+export interface RecipeStep {
+  id: string;
+  title: string;
+  instruction: string;
+  position: number;
+}
 
 /** Recipe as returned by `GET /recipes` (list items carry author + tags, no ingredients/steps). */
 export interface RecipeSummary {
@@ -24,6 +48,7 @@ export interface RecipeSummary {
   restTimeMinutes: number;
   servings: number;
   servingsUnit: ServingsUnit;
+  storageMode: StorageMode;
   isPublished: boolean;
   tags?: RecipeTag[];
   author?: RecipeAuthor;
@@ -32,11 +57,56 @@ export interface RecipeSummary {
   updatedAt: string;
 }
 
+/** Recipe as returned by `GET /recipes/:id` (owners also receive `shareToken`). */
+export interface RecipeDetail extends RecipeSummary {
+  ingredients: Ingredient[];
+  steps: RecipeStep[];
+  shareToken?: string | null;
+}
+
 export interface ListRecipesParams {
   scope?: RecipeScope;
   q?: string;
   tag?: string;
-  sort?: 'newest' | 'oldest' | 'title' | 'time';
+  sort?: RecipeSort;
   page?: number;
   limit?: number; // backend max is 50
+}
+
+export interface IngredientInput {
+  name: string;
+  quantity: number;
+  unit: IngredientUnit;
+  category: IngredientCategory;
+}
+
+export interface StepInput {
+  title: string;
+  instruction: string;
+}
+
+export interface RecipePayload {
+  title: string;
+  description: string;
+  prepTimeMinutes: number;
+  restTimeMinutes: number;
+  servings: number;
+  servingsUnit: ServingsUnit;
+  storageMode: StorageMode;
+  isPublished: boolean;
+  tags: string[];
+  ingredients: IngredientInput[];
+  steps: StepInput[];
+}
+
+export interface ShareLink {
+  token: string;
+  url: string;
+}
+
+export interface RecipeShare {
+  id: string;
+  recipeId: string;
+  sharedWithUserId: string;
+  sharedWith: Pick<RecipeAuthor, 'id' | 'name' | 'username' | 'avatarUrl'>;
 }
