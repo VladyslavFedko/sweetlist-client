@@ -3,6 +3,7 @@ import { LoginPage } from '@/pages/login';
 import { RegisterPage } from '@/pages/register';
 import { HomePage } from '@/pages/home';
 import { ComingSoonPage } from '@/pages/coming-soon';
+import { ProfilePage } from '@/pages/profile';
 import { RecipesPage } from '@/pages/recipes';
 import { RecipeCreatePage } from '@/pages/recipe-create';
 import { RecipeEditPage } from '@/pages/recipe-edit';
@@ -34,7 +35,7 @@ export const router = createBrowserRouter([
           { path: '/recipes/:id', element: <RecipeDetailsPage /> },
           { path: '/recipes/:id/edit', element: <RecipeEditPage /> },
           { path: '/community', element: <ComingSoonPage /> },
-          { path: '/profile', element: <ComingSoonPage /> },
+          { path: '/profile', element: <ProfilePage /> },
         ],
       },
     ],

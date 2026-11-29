@@ -18,7 +18,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
         maxLength={100}
         placeholder={t('home.searchPlaceholder')}
         aria-label={t('home.searchPlaceholder')}
-        className="w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-muted"
+        className="w-full bg-transparent text-base text-ink focus-within:outline-none placeholder:text-ink-muted"
       />
     </label>
   );

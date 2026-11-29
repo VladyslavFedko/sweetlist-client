@@ -298,5 +298,68 @@
     "revoke": "Remove access: {{name}}",
     "linkInvalidTitle": "This link is no longer valid",
     "linkInvalidText": "The author may have turned off access to this recipe."
+  },
+  "profile": {
+    "title": "Profile & settings",
+    "subtitle": "Your space for sweet ideas. Make it yours.",
+    "today": "today",
+    "card": {
+      "title": "My profile",
+      "editTitle": "Edit profile",
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove photo",
+      "photoHint": "JPG or PNG, up to 5 MB",
+      "photoTooLarge": "The photo is too large — 5 MB maximum",
+      "photoBadType": "Only JPG, PNG and WebP are supported",
+      "photoUpdated": "Photo updated",
+      "photoRemoved": "Photo removed",
+      "about": "About me",
+      "aboutEmpty": "Tell us a few words about yourself",
+      "edit": "Edit profile",
+      "saved": "Profile saved",
+      "fields": {
+        "name": "Full name",
+        "email": "Email",
+        "bio": "About me"
+      },
+      "bioMax": "At most 200 characters"
+    },
+    "language": {
+      "title": "Language"
+    },
+    "theme": {
+      "title": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "previewTitle": "My recipes",
+      "previewLabel": "Preview",
+      "previewRecipe": "Raspberry tart",
+      "previewMeta": "1 h 20 min · 8 portions"
+    },
+    "storage": {
+      "title": "Data storage",
+      "sync": "Cloud sync",
+      "on": "On · available on all devices",
+      "off": "Off · data stays on this device",
+      "lastSync": "Last sync: {{when}}",
+      "never": "Not synced yet",
+      "hint": "Turn off to keep data on this device only."
+    },
+    "premium": {
+      "title": "Premium",
+      "subtitle": "More possibilities for your recipes",
+      "benefitPublish": "Publish your own recipes",
+      "benefitCatalog": "Search the catalogue of published recipes",
+      "activate": "Get Premium",
+      "active": "Active until {{date}}",
+      "cancel": "Cancel Premium",
+      "cancelTitle": "Cancel Premium?",
+      "cancelText": "Your published recipes will be hidden from the catalogue. The recipes themselves stay with you.",
+      "keep": "Keep Premium",
+      "activated": "Premium activated",
+      "cancelled": "Premium cancelled"
+    },
+    "signOut": "Sign out"
   }
 }

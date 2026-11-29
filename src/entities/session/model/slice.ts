@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { tokenStorage } from '@/shared/lib/tokenStorage';
 import { sessionApi } from '../api/sessionApi';
@@ -10,6 +10,8 @@ interface SessionState {
 }
 
 const initialState: SessionState = { token: tokenStorage.get(), user: null };
+
+const { getMe, updateMe, uploadAvatar, deleteAvatar, activatePremium, cancelPremium } = sessionApi.endpoints;
 
 const slice = createSlice({
   name: 'session',
@@ -25,12 +27,20 @@ const slice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addMatcher(sessionApi.endpoints.getMe.matchFulfilled, (state, { payload }) => {
-      state.user = payload;
-    });
-    builder.addMatcher(sessionApi.endpoints.updateMe.matchFulfilled, (state, { payload }) => {
-      state.user = payload;
-    });
+    // Every endpoint below answers with the fresh account, which becomes the session user.
+    builder.addMatcher(
+      isAnyOf(
+        getMe.matchFulfilled,
+        updateMe.matchFulfilled,
+        uploadAvatar.matchFulfilled,
+        deleteAvatar.matchFulfilled,
+        activatePremium.matchFulfilled,
+        cancelPremium.matchFulfilled,
+      ),
+      (state, { payload }) => {
+        state.user = payload;
+      },
+    );
   },
 });
 
