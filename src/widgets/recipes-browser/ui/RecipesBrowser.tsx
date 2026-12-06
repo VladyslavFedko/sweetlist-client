@@ -1,4 +1,3 @@
-import { Crown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -6,14 +5,13 @@ import { RecipeCard, useListRecipesQuery } from '@/entities/recipe';
 import type { RecipeScope, RecipeSort } from '@/entities/recipe';
 import { SearchBar } from '@/features/search-recipes';
 import { InListBadge, ShoppingToggle, useShoppingMembership } from '@/features/shopping-toggle';
-import { parseApiError } from '@/shared/api/errors';
 import { useDebouncedValue } from '@/shared/lib/useDebouncedValue';
 import { Button } from '@/shared/ui/Button';
 import { Chip } from '@/shared/ui/Chip';
 import { Select } from '@/shared/ui/Select';
 import { linkButton } from '@/shared/ui/linkStyles';
 
-const SCOPES: RecipeScope[] = ['mine', 'received', 'catalog'];
+const SCOPES: RecipeScope[] = ['mine', 'received'];
 const SORTS: RecipeSort[] = ['newest', 'oldest', 'title', 'time'];
 const PAGE_SIZE = 12;
 
@@ -52,7 +50,7 @@ export function RecipesBrowser() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounced]);
 
-  const { data, currentData, isLoading, isFetching, isError, error, refetch } = useListRecipesQuery({
+  const { data, currentData, isLoading, isFetching, isError, refetch } = useListRecipesQuery({
     scope,
     sort,
     page,
@@ -75,7 +73,6 @@ export function RecipesBrowser() {
 
   const recipes = data?.data ?? [];
   const meta = data?.meta;
-  const premiumLocked = isError && parseApiError(error).code === 'PREMIUM_REQUIRED';
 
   return (
     <div className="flex flex-col gap-6">
@@ -102,7 +99,6 @@ export function RecipesBrowser() {
               scope === s ? 'bg-accent-tint font-extrabold text-ink' : 'text-ink-muted hover:text-ink',
             ].join(' ')}
           >
-            {s === 'catalog' && <Crown size={16} aria-hidden />}
             {t(`recipes.tabs.${s}`)}
           </button>
         ))}
@@ -141,15 +137,7 @@ export function RecipesBrowser() {
           </div>
         )}
 
-        {premiumLocked && (
-          <div className="flex flex-col items-start gap-3 rounded-r24 bg-accent-tint p-8">
-            <Crown size={28} className="text-accent" aria-hidden />
-            <h2 className="text-2xl font-extrabold text-ink">{t('recipes.premiumTitle')}</h2>
-            <p className="max-w-xl text-base text-ink-muted">{t('recipes.premiumText')}</p>
-          </div>
-        )}
-
-        {isError && !premiumLocked && (
+        {isError && (
           <div className="flex flex-col items-start gap-3 rounded-r24 bg-card p-8">
             <p className="text-base text-ink">{t('home.loadError')}</p>
             <Button variant="secondary" onClick={() => void refetch()}>{t('home.retry')}</Button>

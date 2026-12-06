@@ -2,7 +2,7 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { LoginPage } from '@/pages/login';
 import { RegisterPage } from '@/pages/register';
 import { HomePage } from '@/pages/home';
-import { ComingSoonPage } from '@/pages/coming-soon';
+import { CommunityPage } from '@/pages/community';
 import { ProfilePage } from '@/pages/profile';
 import { RecipesPage } from '@/pages/recipes';
 import { RecipeCreatePage } from '@/pages/recipe-create';
@@ -25,16 +25,17 @@ export const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     children: [
+      // The recipe editor has its own focused frame (no sidebar).
+      { path: '/recipes/new', element: <RecipeCreatePage /> },
+      { path: '/recipes/:id/edit', element: <RecipeEditPage /> },
       {
         element: <AppShell />,
         children: [
           { path: '/', element: <HomePage /> },
           { path: '/shopping', element: <ShoppingPage /> },
           { path: '/recipes', element: <RecipesPage /> },
-          { path: '/recipes/new', element: <RecipeCreatePage /> },
           { path: '/recipes/:id', element: <RecipeDetailsPage /> },
-          { path: '/recipes/:id/edit', element: <RecipeEditPage /> },
-          { path: '/community', element: <ComingSoonPage /> },
+          { path: '/community', element: <CommunityPage /> },
           { path: '/profile', element: <ProfilePage /> },
         ],
       },

@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { LanguageSelect } from '@/features/switch-language';
+import { ThemeSwitcher } from '@/features/switch-theme';
 import { LogoutButton } from '@/features/logout';
 import { selectUser } from '@/entities/session';
 import { Avatar } from '@/shared/ui/Avatar';
@@ -78,7 +78,7 @@ export function AppShell() {
               <SyncIcon size={16} aria-hidden />
               {user.cloudSyncEnabled ? t('sync.cloud') : t('sync.local')}
             </span>
-            <LanguageSelect />
+            <ThemeSwitcher />
             <div className="lg:hidden">
               <LogoutButton />
             </div>

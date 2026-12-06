@@ -1,58 +1,52 @@
-import { useId } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatDuration } from '@/entities/recipe';
+import { TextField } from '@/shared/ui/TextField';
+import { parseDuration } from '../lib/duration';
 
 interface DurationFieldProps {
   label: string;
   value: number;
   onChange: (minutes: number) => void;
   error?: string;
+  placeholder?: string;
 }
 
-const clean = (raw: string) => {
-  const n = parseInt(raw.replace(/\D/g, ''), 10);
-  return Number.isNaN(n) ? 0 : n;
-};
-
-/** Hours + minutes inputs backed by one "total minutes" value. */
-export function DurationField({ label, value, onChange, error }: DurationFieldProps) {
+/** One text field ("2 год 30 хв") backed by a "total minutes" value. */
+export function DurationField({ label, value, onChange, error, placeholder }: DurationFieldProps) {
   const { t } = useTranslation();
-  const id = useId();
-  const hours = Math.floor(value / 60);
-  const minutes = value % 60;
-  const box =
-    'w-full rounded-r12 bg-warm px-4 py-3 text-base text-ink outline-none focus:ring-2 focus:ring-accent ' +
-    (error ? 'border-2 border-danger' : '');
+  const show = (minutes: number) => (minutes ? formatDuration(minutes, t) : '');
+  const [text, setText] = useState(show(value));
+  const [invalid, setInvalid] = useState(false);
+  const focused = useRef(false);
+
+  // Follow outside changes (e.g. a reset) unless the user is typing.
+  useEffect(() => {
+    if (!focused.current) setText(show(value));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
 
   return (
-    <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 text-[13px] font-bold leading-[1.4] text-ink">{label}</legend>
-      <div className="flex gap-2">
-        <label className="flex flex-1 items-center gap-2 text-[13px] text-ink-muted" htmlFor={`${id}-h`}>
-          <input
-            id={`${id}-h`}
-            inputMode="numeric"
-            className={box}
-            value={hours}
-            onChange={(e) => onChange(clean(e.target.value) * 60 + minutes)}
-          />
-          {t('time.hoursUnit')}
-        </label>
-        <label className="flex flex-1 items-center gap-2 text-[13px] text-ink-muted" htmlFor={`${id}-m`}>
-          <input
-            id={`${id}-m`}
-            inputMode="numeric"
-            className={box}
-            value={minutes}
-            onChange={(e) => onChange(hours * 60 + Math.min(clean(e.target.value), 59))}
-          />
-          {t('time.minutesUnit')}
-        </label>
-      </div>
-      {error && (
-        <p role="alert" className="text-[13px] text-danger">
-          {error}
-        </p>
-      )}
-    </fieldset>
+    <TextField
+      label={label}
+      value={text}
+      placeholder={placeholder}
+      autoComplete="off"
+      error={invalid ? t('validation.duration') : error}
+      onFocus={() => {
+        focused.current = true;
+      }}
+      onChange={(e) => {
+        setText(e.target.value);
+        const minutes = parseDuration(e.target.value);
+        setInvalid(minutes === null);
+        if (minutes !== null) onChange(minutes);
+      }}
+      onBlur={() => {
+        focused.current = false;
+        const minutes = parseDuration(text);
+        if (minutes !== null) setText(show(minutes));
+      }}
+    />
   );
 }

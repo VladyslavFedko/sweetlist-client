@@ -1,21 +1,23 @@
-import { ArrowLeft } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { RecipeForm } from '@/features/recipe-form';
+import { UpgradeDialog } from '@/features/upgrade-dialog';
+import { EditorLayout } from '@/widgets/editor-layout';
 
 export function RecipeCreatePage() {
   const { t } = useTranslation();
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
+
   return (
-    <div className="flex flex-col gap-6">
-      <Link to="/recipes" className="inline-flex items-center gap-2 self-start text-base font-bold text-ink-muted hover:text-ink">
-        <ArrowLeft size={18} aria-hidden />
-        {t('recipe.back')}
-      </Link>
-      <div className="flex flex-col gap-1">
-        <h1 className="text-[32px] font-extrabold leading-10 text-ink">{t('editor.createTitle')}</h1>
-        <p className="text-base text-ink-muted">{t('editor.createSubtitle')}</p>
-      </div>
-      <RecipeForm />
-    </div>
+    <EditorLayout
+      breadcrumb={t('editor.breadcrumbCreate')}
+      backTo="/recipes"
+      backLabel={t('editor.back')}
+      title={t('editor.createTitle')}
+      subtitle={t('editor.createSubtitle')}
+    >
+      <RecipeForm onRequestPremium={() => setUpgradeOpen(true)} />
+      <UpgradeDialog open={upgradeOpen} onClose={() => setUpgradeOpen(false)} />
+    </EditorLayout>
   );
 }

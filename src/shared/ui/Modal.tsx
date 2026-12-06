@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface ModalProps {
@@ -11,9 +10,14 @@ interface ModalProps {
   children: ReactNode;
   /** Tailwind max-width class, e.g. `max-w-[560px]`. */
   widthClass?: string;
+  /** For dialogs that draw their own header/close control. */
   hideClose?: boolean;
 }
 
+/**
+ * Dialog from the design: an "elevated" surface (white in the light theme, #2a2a2a in the dark one),
+ * 24px radius and padding, a warm "×" button on its own row and a dimmed backdrop.
+ */
 export function Modal({ open, onClose, title, children, widthClass = 'max-w-[520px]', hideClose }: ModalProps) {
   const { t } = useTranslation();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -40,7 +44,7 @@ export function Modal({ open, onClose, title, children, widthClass = 'max-w-[520
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(31,31,31,0.45)] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(20,20,20,0.32)] p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -51,17 +55,19 @@ export function Modal({ open, onClose, title, children, widthClass = 'max-w-[520
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={`relative max-h-[90vh] w-full overflow-y-auto rounded-r24 bg-card p-6 shadow-dock outline-none sm:p-8 ${widthClass}`}
+        className={`max-h-[90vh] w-full overflow-y-auto rounded-r24 bg-elevated p-6 shadow-dock outline-none ${widthClass}`}
       >
         {!hideClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t('common.close')}
-            className="absolute right-4 top-4 rounded-r8 p-2 text-ink-muted hover:bg-warm hover:text-ink"
-          >
-            <X size={20} aria-hidden />
-          </button>
+          <div className="mb-6 flex justify-end">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t('common.close')}
+              className="flex h-12 min-w-[42px] items-center justify-center rounded-r12 bg-warm px-4 text-base font-bold text-ink hover:bg-accent-tint"
+            >
+              ×
+            </button>
+          </div>
         )}
         {children}
       </div>

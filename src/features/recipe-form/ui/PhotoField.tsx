@@ -1,4 +1,4 @@
-import { ChefHat, ImagePlus, Trash2 } from 'lucide-react';
+import { ImagePlus } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { assetUrl } from '@/shared/config/env';
@@ -20,33 +20,48 @@ export function PhotoField({ existingUrl, file, removed, onPick, onRemove }: Pho
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   const src = preview ?? (removed ? null : assetUrl(existingUrl));
+  const pick = () => input.current?.click();
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-[13px] font-bold leading-[1.4] text-ink">{t('editor.photo')}</span>
-      <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-r16 bg-accent-tint text-accent">
-        {src ? <img src={src} alt="" className="h-full w-full object-cover" /> : <ChefHat size={40} aria-hidden />}
-      </div>
+      <span className="text-[13px] text-ink">{t('editor.photo')}</span>
+
+      {src ? (
+        <div className="h-52 overflow-hidden rounded-r16 bg-accent-tint">
+          <img src={src} alt="" className="h-full w-full object-cover" />
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={pick}
+          className="flex h-52 flex-col items-center justify-center gap-2 rounded-r16 bg-accent-tint text-accent hover:opacity-90"
+        >
+          <ImagePlus size={32} aria-hidden />
+          <span className="text-base font-bold text-ink">{t('editor.addPhoto')}</span>
+        </button>
+      )}
+
       <div className="flex gap-2">
         <button
           type="button"
-          onClick={() => input.current?.click()}
-          className="inline-flex h-10 items-center gap-2 rounded-r12 bg-warm px-4 text-[13px] font-bold text-ink hover:bg-accent-tint"
+          onClick={pick}
+          className="flex h-12 flex-1 items-center justify-center rounded-r12 bg-warm px-5 text-base font-bold text-ink hover:bg-accent-tint"
         >
-          <ImagePlus size={16} aria-hidden />
-          {src ? t('editor.changePhoto') : t('editor.addPhoto')}
+          {src ? t('editor.replacePhoto') : t('editor.addPhoto')}
         </button>
         {src && (
           <button
             type="button"
             onClick={onRemove}
-            className="inline-flex h-10 items-center gap-2 rounded-r12 px-4 text-[13px] font-bold text-ink-muted hover:bg-warm"
+            aria-label={t('editor.removePhoto')}
+            title={t('editor.removePhoto')}
+            className="flex size-12 shrink-0 items-center justify-center rounded-r12 bg-warm text-base font-bold text-danger hover:bg-accent-tint"
           >
-            <Trash2 size={16} aria-hidden />
-            {t('editor.removePhoto')}
+            ×
           </button>
         )}
       </div>
+
       <input
         ref={input}
         type="file"
