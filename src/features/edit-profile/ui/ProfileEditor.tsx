@@ -47,18 +47,24 @@ export function ProfileEditor({ onDone }: { onDone: () => void }) {
   const [formError, setFormError] = useState<string | null>(null);
 
   const formik = useFormik<ProfileValues>({
-    initialValues: { name: user?.name ?? '', email: user?.email ?? '', bio: user?.bio ?? '' },
+    initialValues: { name: user?.name ?? '', username: user?.username ?? '', email: user?.email ?? '', bio: user?.bio ?? '' },
     validate: zodValidate(profileSchema, t),
     onSubmit: async (values, helpers) => {
       setFormError(null);
       try {
-        await updateMe({ name: values.name.trim(), email: values.email.trim(), bio: values.bio.trim() || null }).unwrap();
+        await updateMe({
+          name: values.name.trim(),
+          username: values.username.trim().toLowerCase(),
+          email: values.email.trim(),
+          bio: values.bio.trim() || null,
+        }).unwrap();
         toast(t('profile.card.saved'));
         onDone();
       } catch (err) {
         const { code } = parseApiError(err);
         const message = t([`errors.${code}`, 'errors.UNKNOWN']);
         if (code === 'EMAIL_TAKEN') helpers.setFieldError('email', message);
+        else if (code === 'USERNAME_TAKEN') helpers.setFieldError('username', message);
         else setFormError(message);
       }
     },
@@ -88,6 +94,26 @@ export function ProfileEditor({ onDone }: { onDone: () => void }) {
             className={`${box} ${border('name')}`}
             {...formik.getFieldProps('name')}
           />
+        </Field>
+
+        <Field id="pf-username" label={t('profile.card.fields.username')} error={err('username')}>
+          <div className="flex flex-col gap-1.5">
+            <div className="relative">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-ink-muted" aria-hidden>@</span>
+              <input
+                id="pf-username"
+                autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
+                maxLength={30}
+                aria-invalid={!!err('username')}
+                aria-describedby={err('username') ? 'pf-username-error' : undefined}
+                className={`${box} ${border('username')} pl-8`}
+                {...formik.getFieldProps('username')}
+              />
+            </div>
+            <p className="text-[12px] text-ink-muted">{t('profile.card.usernameHint')}</p>
+          </div>
         </Field>
 
         <Field id="pf-email" label={t('profile.card.fields.email')} error={err('email')}>

@@ -343,9 +343,12 @@
       "fields": {
         "name": "Full name",
         "email": "Email",
-        "bio": "About me"
+        "bio": "About me",
+        "username": "Username"
       },
-      "bioMax": "At most 200 characters"
+      "bioMax": "At most 200 characters",
+      "usernameHint": "3–30 characters: Latin letters, digits and _",
+      "usernameInvalid": "3–30 characters: Latin letters, digits and underscore"
     },
     "language": {
       "title": "Language"

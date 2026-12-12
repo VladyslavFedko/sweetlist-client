@@ -21,6 +21,7 @@ export function ProfileView({ onEdit }: { onEdit: () => void }) {
       <div className="flex flex-col gap-5">
         <div className="flex flex-col items-center gap-1 text-center">
           <p className="break-words text-2xl font-extrabold text-ink">{user.name}</p>
+          <p className="break-all text-[14px] leading-[1.45] text-ink-muted">@{user.username}</p>
           <p className="break-all text-[14px] leading-[1.45] text-ink-muted">{user.email}</p>
           <span className="rounded-full bg-accent-tint px-2.5 py-1 text-[12px] leading-[1.45] text-ink">{t('home.profileRole')}</span>
         </div>

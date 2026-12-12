@@ -2,7 +2,7 @@ import { baseApi } from '@/shared/api/baseApi';
 import type { DataEnvelope } from '@/shared/api/baseApi';
 import type { User } from '../model/types';
 
-export type UpdateMePayload = Partial<Pick<User, 'name' | 'email' | 'bio' | 'language' | 'theme' | 'cloudSyncEnabled'>>;
+export type UpdateMePayload = Partial<Pick<User, 'name' | 'username' | 'email' | 'bio' | 'language' | 'theme' | 'cloudSyncEnabled'>>;
 
 const unwrap = (res: DataEnvelope<User>) => res.data;
 
