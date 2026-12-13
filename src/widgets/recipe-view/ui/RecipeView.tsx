@@ -1,10 +1,9 @@
-import { ChefHat, Cloud, HardDrive, Timer, Users } from 'lucide-react';
+import { ChefHat, Timer, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatAmount, formatDuration } from '@/entities/recipe';
+import { AuthorBadge, formatAmount, formatDuration } from '@/entities/recipe';
 import type { RecipeDetail } from '@/entities/recipe';
 import { assetUrl } from '@/shared/config/env';
-import { Avatar } from '@/shared/ui/Avatar';
 import { TagPill } from '@/shared/ui/Chip';
 
 interface RecipeViewProps {
@@ -15,7 +14,6 @@ interface RecipeViewProps {
 export function RecipeView({ recipe, toolbar }: RecipeViewProps) {
   const { t, i18n } = useTranslation();
   const photo = assetUrl(recipe.photoUrl);
-  const StorageIcon = recipe.storageMode === 'cloud' ? Cloud : HardDrive;
   const servings = t(`recipe.servings.${recipe.servingsUnit}`, { count: recipe.servings });
 
   return (
@@ -39,10 +37,6 @@ export function RecipeView({ recipe, toolbar }: RecipeViewProps) {
           <ul className="flex flex-wrap gap-2 text-[13px] text-ink">
             <li className="inline-flex h-8 items-center gap-1.5 rounded-full bg-warm px-3"><Timer size={14} aria-hidden />{formatDuration(recipe.prepTimeMinutes, t)}</li>
             <li className="inline-flex h-8 items-center gap-1.5 rounded-full bg-warm px-3"><Users size={14} aria-hidden />{servings}</li>
-            <li className="inline-flex h-8 items-center gap-1.5 rounded-full bg-warm px-3">
-              <StorageIcon size={14} aria-hidden />
-              {recipe.storageMode === 'cloud' ? t('recipe.storage.cloud') : t('recipe.storage.local')}
-            </li>
           </ul>
 
           {recipe.restTimeMinutes > 0 && (
@@ -58,10 +52,10 @@ export function RecipeView({ recipe, toolbar }: RecipeViewProps) {
             <div className="flex flex-wrap gap-2">{recipe.tags?.map((tag) => <TagPill key={tag.id}>{tag.name}</TagPill>)}</div>
           )}
 
-          {recipe.access !== 'owner' && recipe.author && (
+          {recipe.access !== 'owner' && (
             <div className="flex items-center gap-2">
-              <Avatar name={recipe.author.name} src={recipe.author.avatarUrl} size={32} />
-              <span className="text-[13px] text-ink-muted">{t('recipe.by', { name: recipe.author.name })}</span>
+              <span className="text-[13px] text-ink-muted">{t('recipe.authorLabel')}</span>
+              <AuthorBadge author={recipe.author} showUsername={false} />
             </div>
           )}
         </div>

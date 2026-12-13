@@ -1,9 +1,8 @@
 import { ChefHat } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatDuration } from '@/entities/recipe';
+import { AuthorBadge, formatDuration } from '@/entities/recipe';
 import { assetUrl } from '@/shared/config/env';
-import { Avatar } from '@/shared/ui/Avatar';
 import type { CommunityRecipe } from '../model/types';
 import { RatingLine } from './RatingLine';
 
@@ -34,15 +33,7 @@ export function CommunityCard({ recipe, onOpen, action }: CommunityCardProps) {
       </div>
 
       <div className="flex flex-col gap-2 px-4">
-        {recipe.author && (
-          <div className="flex items-center gap-2">
-            <Avatar name={recipe.author.name} src={recipe.author.avatarUrl} size={32} />
-            <div className="min-w-0 text-[13px]">
-              <p className="truncate text-ink">{recipe.author.name}</p>
-              <p className="truncate text-ink-muted">@{recipe.author.username}</p>
-            </div>
-          </div>
-        )}
+        <AuthorBadge author={recipe.author} />
         <RatingLine average={recipe.ratingAverage} count={recipe.ratingCount} />
         <div className="flex gap-2">
           <button

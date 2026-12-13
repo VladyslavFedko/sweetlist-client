@@ -1,36 +1,39 @@
-import { ChefHat, Cloud, HardDrive } from 'lucide-react';
+import { ChefHat } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { assetUrl } from '@/shared/config/env';
-import { Avatar } from '@/shared/ui/Avatar';
 import { TagPill } from '@/shared/ui/Chip';
 import { formatDuration } from '../lib/format';
+import { AuthorBadge } from './AuthorBadge';
 import type { RecipeSummary } from '../model/types';
 
 interface RecipeCardProps {
   recipe: RecipeSummary;
   /** Highlights the card (e.g. the recipe is in the shopping list). */
   selected?: boolean;
+  /** The card is ticked in multi-select mode. */
+  picked?: boolean;
+  /** Checkbox shown in the photo corner while selecting. */
+  selectSlot?: ReactNode;
   /** Small badge in the photo corner. */
   badge?: ReactNode;
   /** Round action over the photo (e.g. add to shopping list). */
   photoAction?: ReactNode;
-  /** Show the author instead of tags/storage (received and catalogue recipes). */
+  /** Show the author instead of the tags (received and community recipes). */
   showAuthor?: boolean;
 }
 
-export function RecipeCard({ recipe, selected, badge, photoAction, showAuthor }: RecipeCardProps) {
+export function RecipeCard({ recipe, selected, picked, selectSlot, badge, photoAction, showAuthor }: RecipeCardProps) {
   const { t } = useTranslation();
   const photo = assetUrl(recipe.photoUrl);
   const servings = t(`recipe.servings.${recipe.servingsUnit}`, { count: recipe.servings });
-  const StorageIcon = recipe.storageMode === 'cloud' ? Cloud : HardDrive;
 
   return (
     <article
       className={[
         'flex flex-col gap-2 rounded-r24 bg-card p-3 shadow-card',
-        selected ? 'border-[1.5px] border-accent' : 'border border-line',
+        picked ? 'border-2 border-accent' : selected ? 'border-[1.5px] border-accent' : 'border border-line',
       ].join(' ')}
     >
       <div className="relative h-[164px] overflow-hidden rounded-r16 bg-accent-tint">
@@ -41,7 +44,8 @@ export function RecipeCard({ recipe, selected, badge, photoAction, showAuthor }:
             <ChefHat size={40} aria-hidden />
           </div>
         )}
-        {badge && <div className="absolute left-3 top-3">{badge}</div>}
+        {selectSlot && <div className="absolute left-3 top-3 z-10">{selectSlot}</div>}
+        {badge && <div className={`absolute top-3 ${selectSlot ? 'left-14' : 'left-3'}`}>{badge}</div>}
         {photoAction && <div className="absolute right-3 top-3">{photoAction}</div>}
       </div>
 
@@ -52,18 +56,13 @@ export function RecipeCard({ recipe, selected, badge, photoAction, showAuthor }:
         </p>
       </div>
 
-      {showAuthor && recipe.author ? (
-        <div className="flex items-center gap-2 px-1">
-          <Avatar name={recipe.author.name} src={recipe.author.avatarUrl} size={28} />
-          <span className="truncate text-[13px] text-ink-muted">{recipe.author.name}</span>
+      {showAuthor ? (
+        <div className="px-1">
+          <AuthorBadge author={recipe.author} size={28} showUsername={false} />
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-2">
           {recipe.tags?.slice(0, 3).map((tag) => <TagPill key={tag.id}>{tag.name}</TagPill>)}
-          <span className="inline-flex items-center gap-1 text-[13px] text-ink-muted">
-            <StorageIcon size={14} aria-hidden />
-            {recipe.storageMode === 'cloud' ? t('recipe.storage.cloud') : t('recipe.storage.local')}
-          </span>
         </div>
       )}
 

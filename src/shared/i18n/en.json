@@ -68,7 +68,12 @@
     "NOT_FOUND": "Not found",
     "HTTP_404": "Not found",
     "HTTP_403": "You don’t have permission to do this",
-    "CANNOT_RATE_OWN_RECIPE": "You can’t rate your own recipe"
+    "CANNOT_RATE_OWN_RECIPE": "You can’t rate your own recipe",
+    "INVALID_PASSWORD": "Incorrect password",
+    "PAYMENTS_NOT_CONFIGURED": "Payments are temporarily unavailable. Please try again later.",
+    "ALREADY_PREMIUM": "You already have an active subscription",
+    "PAYMENT_PROVIDER_ERROR": "The payment provider did not respond. Please try again.",
+    "NO_SUBSCRIPTION": "No active subscription found"
   },
   "nav": {
     "home": "Home",
@@ -77,10 +82,6 @@
     "community": "Community",
     "profile": "Profile",
     "main": "Main navigation"
-  },
-  "sync": {
-    "cloud": "Synced to the cloud",
-    "local": "On this device only"
   },
   "home": {
     "breadcrumb": "My space / Home",
@@ -111,10 +112,6 @@
       "pieces_one": "{{count}} piece",
       "pieces_other": "{{count}} pieces"
     },
-    "storage": {
-      "cloud": "In the cloud",
-      "local": "Local"
-    },
     "restNote": "{{prep}} of work + {{rest}} of resting.",
     "ingredients": "Ingredients",
     "steps": "Method",
@@ -125,7 +122,9 @@
     "delete": "Delete",
     "leave": "Remove from received",
     "notFound": "Couldn’t load the recipe.",
-    "by": "By {{name}}"
+    "by": "By {{name}}",
+    "deletedAuthor": "Deleted user",
+    "authorLabel": "By"
   },
   "time": {
     "hours": "{{count}} h",
@@ -176,7 +175,30 @@
     "pagination": "Pages",
     "prev": "Previous",
     "next": "Next",
-    "pageOf": "Page {{page}} of {{total}}"
+    "pageOf": "Page {{page}} of {{total}}",
+    "bulk": {
+      "select": "Select",
+      "toolbar": "Actions for the selected recipes",
+      "pick": "Select recipe “{{title}}”",
+      "selectedCount_one": "{{count}} recipe selected",
+      "selectedCount_other": "{{count}} recipes selected",
+      "selectAll": "Select all",
+      "clearAll": "Clear selection",
+      "deleteMine": "Delete",
+      "removeReceived": "Remove from list",
+      "mineTitle_one": "Delete {{count}} recipe?",
+      "mineTitle_other": "Delete {{count}} recipes?",
+      "mineText": "The recipes will be deleted permanently, along with their shopping-list entries. This cannot be undone.",
+      "mineConfirm": "Delete",
+      "receivedTitle_one": "Remove {{count}} recipe from your received list?",
+      "receivedTitle_other": "Remove {{count}} recipes from your received list?",
+      "receivedText": "They disappear for you only. The originals stay with their authors.",
+      "receivedConfirm": "Remove",
+      "doneMine_one": "{{count}} recipe deleted",
+      "doneMine_other": "{{count}} recipes deleted",
+      "doneReceived_one": "{{count}} recipe removed from received",
+      "doneReceived_other": "{{count}} recipes removed from received"
+    }
   },
   "shopping": {
     "title": "Shopping list",
@@ -246,14 +268,6 @@
     "removePhoto": "Remove",
     "photoHint": "JPG, PNG or WebP, up to 10 MB.",
     "photoFailed": "The recipe was saved, but the photo couldn’t be uploaded.",
-    "storage": "Storage",
-    "storageHint": {
-      "cloud": "Available on all your devices.",
-      "local": "Only on this device."
-    },
-    "publish": "Publish to the catalogue",
-    "publishHint": "Other pastry chefs will be able to view and rate this recipe.",
-    "publishPremium": "Publishing requires Premium.",
     "ingredients": "Ingredients",
     "ingredientName": "Ingredient name",
     "quantity": "Quantity",
@@ -280,11 +294,6 @@
     "stepsHint": "Drag the ≡ handle to change the order of the steps.",
     "stepN": "Step {{n}}",
     "dragStep": "Reorder: drag, or press ↑ / ↓",
-    "storageSelected": {
-      "cloud": "In the cloud — synced with your account.",
-      "local": "Local — the recipe is kept on this device only."
-    },
-    "storageNote": "Local storage keeps the recipe on this device only.",
     "account": "Your account: {{name}}",
     "accountPremium": "Your account: {{name}} · Premium",
     "saveHint": "Changes will appear in your library after saving.",
@@ -363,15 +372,6 @@
       "previewRecipe": "Raspberry tart",
       "previewMeta": "1 h 20 min · 8 portions"
     },
-    "storage": {
-      "title": "Data storage",
-      "sync": "Cloud sync",
-      "on": "On · available on all devices",
-      "off": "Off · data stays on this device",
-      "lastSync": "Last sync: {{when}}",
-      "never": "Not synced yet",
-      "hint": "Turn off to keep data on this device only."
-    },
     "premium": {
       "title": "Premium",
       "subtitle": "More possibilities for your recipes",
@@ -379,14 +379,28 @@
       "benefitCatalog": "Add recipes from the community to your own",
       "activate": "Get Premium",
       "active": "Active until {{date}}",
-      "cancel": "Cancel Premium",
-      "cancelTitle": "Cancel Premium?",
-      "cancelText": "Your published recipes will be hidden from the catalogue. The recipes themselves stay with you.",
-      "keep": "Keep Premium",
-      "activated": "Premium activated",
-      "cancelled": "Premium cancelled"
+      "cancel": "Cancel subscription",
+      "cancelTitle": "Cancel the subscription?",
+      "cancelText": "The subscription will not renew. Premium stays active until the end of the paid period, after which your published recipes are hidden from the community.",
+      "keep": "Keep subscription",
+      "cancelled": "Subscription cancelled",
+      "endsOn": "Subscription cancelled. Premium is active until {{date}}",
+      "renews": "The subscription renews automatically.",
+      "resume": "Resume subscription",
+      "resumed": "Subscription resumed"
     },
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "delete": {
+      "title": "Delete account",
+      "text": "Your account will be deleted permanently. Your recipes stay in the app but without your name, as recipes by a “Deleted user”. Your ratings, received recipes and shopping list are deleted.",
+      "button": "Delete account",
+      "dialogTitle": "Delete your account?",
+      "subscriptionNote": "Your active Premium subscription will be cancelled immediately, without a refund.",
+      "passwordLabel": "Confirm your password",
+      "wrongPassword": "Incorrect password",
+      "confirm": "Delete permanently",
+      "deleted": "Account deleted"
+    }
   },
   "community": {
     "title": "Community",
@@ -487,5 +501,19 @@
     "unpublishTitle": "Unpublish this recipe?",
     "unpublishText": "The recipe will disappear from the community but stay in your recipes.",
     "ratingSummary": "{{avg}}★ · {{ratings}}"
+  },
+  "payment": {
+    "checking": "Confirming your payment…",
+    "checkingText": "This takes a few seconds. Please keep this page open.",
+    "doneTitle": "Premium activated!",
+    "doneText": "Thank you! You can now publish recipes and add community recipes to your own. Valid until {{date}}.",
+    "pendingTitle": "The payment is still being processed",
+    "pendingText": "We have not received the confirmation from the payment provider yet. It usually takes under a minute.",
+    "checkAgain": "Check again",
+    "toProfile": "To profile",
+    "toCommunity": "To the community",
+    "cancelTitle": "Payment cancelled",
+    "cancelText": "You have not been charged. You can come back to Premium any time.",
+    "tryAgain": "Try again"
   }
 }

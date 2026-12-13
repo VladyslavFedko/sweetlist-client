@@ -3,12 +3,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGetCommunityRecipeQuery } from '@/entities/community';
 import type { RatingSummary } from '@/entities/community';
-import { formatAmount, formatDuration } from '@/entities/recipe';
+import { AuthorBadge, formatAmount, formatDuration } from '@/entities/recipe';
 import { AddToMineButton } from '@/features/add-to-my-recipes';
 import { RecipeRatingBlock } from '@/features/rate-recipe';
 import { assetUrl } from '@/shared/config/env';
 import { formatNumber } from '@/shared/lib/format';
-import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { TagPill } from '@/shared/ui/Chip';
 import { Modal } from '@/shared/ui/Modal';
@@ -81,15 +80,7 @@ export function CommunityRecipeModal({ recipeId, onClose, onPatch, onPremiumRequ
 
               <h2 className="text-[32px] font-extrabold leading-10 text-ink">{recipe.title}</h2>
 
-              {recipe.author && (
-                <div className="flex items-center gap-2">
-                  <Avatar name={recipe.author.name} src={recipe.author.avatarUrl} size={32} />
-                  <div className="text-[13px] leading-[1.4]">
-                    <p className="text-ink">{recipe.author.name}</p>
-                    <p className="text-ink-muted">@{recipe.author.username}</p>
-                  </div>
-                </div>
-              )}
+              <AuthorBadge author={recipe.author} />
 
               {(recipe.tags?.length ?? 0) > 0 && (
                 <div className="flex flex-wrap gap-2">{recipe.tags?.map((tag) => <TagPill key={tag.id}>{tag.name}</TagPill>)}</div>

@@ -1,8 +1,8 @@
-import { BookOpen, Cloud, CloudOff, Home, ShoppingBasket, UserRound, Users } from 'lucide-react';
+import { BookOpen, Cloud, Home, ShoppingBasket, UserRound, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ThemeSwitcher } from '@/features/switch-theme';
 import { LogoutButton } from '@/features/logout';
 import { selectUser } from '@/entities/session';
@@ -23,8 +23,6 @@ export function AppShell() {
   const user = useSelector(selectUser);
   const { pathname } = useLocation();
   if (!user) return <FullScreenLoader />;
-
-  const SyncIcon = user.cloudSyncEnabled ? Cloud : CloudOff;
 
   return (
     <div className="flex min-h-screen bg-warm">
@@ -56,12 +54,19 @@ export function AppShell() {
             <p className="text-[13px] font-bold leading-[1.4] text-ink">{t('home.noteTitle')}</p>
             <p className="text-[13px] leading-[1.4] text-ink-muted">{t('home.noteText')}</p>
           </div>
-          <div className="flex items-center gap-3">
-            <Avatar name={user.name} src={user.avatarUrl} />
-            <div className="min-w-0 flex-1 text-[13px] leading-[1.4]">
-              <p className="truncate font-bold text-ink">{user.name}</p>
-              <p className="truncate text-ink-muted">{t('home.profileRole')}</p>
-            </div>
+          {/* The profile area and the logout button are separate controls: logging out never navigates to the profile. */}
+          <div className="flex items-center gap-1">
+            <Link
+              to="/profile"
+              aria-label={t('nav.profile')}
+              className="flex min-w-0 flex-1 items-center gap-3 rounded-r12 p-1 hover:bg-warm"
+            >
+              <Avatar name={user.name} src={user.avatarUrl} />
+              <div className="min-w-0 flex-1 text-[13px] leading-[1.4]">
+                <p className="truncate font-bold text-ink">{user.name}</p>
+                <p className="truncate text-ink-muted">{t('home.profileRole')}</p>
+              </div>
+            </Link>
             <LogoutButton />
           </div>
         </div>
@@ -74,17 +79,13 @@ export function AppShell() {
           </div>
           <p className="hidden text-[13px] text-ink-muted lg:block">{pathname === '/' ? t('home.breadcrumb') : ''}</p>
           <div className="flex items-center gap-4">
-            <span className="hidden h-8 items-center gap-2 rounded-full bg-warm px-3 text-[13px] text-ink md:inline-flex">
-              <SyncIcon size={16} aria-hidden />
-              {user.cloudSyncEnabled ? t('sync.cloud') : t('sync.local')}
-            </span>
             <ThemeSwitcher />
             <div className="lg:hidden">
               <LogoutButton />
             </div>
-            <div className="hidden lg:block">
+            <Link to="/profile" aria-label={t('nav.profile')} title={t('nav.profile')} className="rounded-full">
               <Avatar name={user.name} src={user.avatarUrl} />
-            </div>
+            </Link>
           </div>
         </header>
 
