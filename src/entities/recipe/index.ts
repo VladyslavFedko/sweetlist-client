@@ -1,4 +1,5 @@
 export { RecipeCard } from './ui/RecipeCard';
+export { AuthorBadge } from './ui/AuthorBadge';
 export {
   recipeApi,
   useListRecipesQuery,
@@ -15,13 +16,10 @@ export {
   useShareRecipeMutation,
   useRevokeShareMutation,
   useLeaveShareMutation,
+  useBulkDeleteRecipesMutation,
 } from './api/recipeApi';
 export { formatDuration, formatAmount } from './lib/format';
-export {
-  INGREDIENT_UNITS,
-  INGREDIENT_CATEGORIES,
-  SERVINGS_UNITS,
-} from './model/types';
+export { INGREDIENT_UNITS, INGREDIENT_CATEGORIES, SERVINGS_UNITS } from './model/types';
 export type {
   Ingredient,
   IngredientCategory,

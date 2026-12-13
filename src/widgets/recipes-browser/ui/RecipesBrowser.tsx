@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import { RecipeCard, useListRecipesQuery } from '@/entities/recipe';
 import type { RecipeScope, RecipeSort } from '@/entities/recipe';
+import { BulkDeleteDialog, SelectCheckbox, SelectionBar, useRecipeSelection } from '@/features/recipe-selection';
 import { SearchBar } from '@/features/search-recipes';
 import { InListBadge, ShoppingToggle, useShoppingMembership } from '@/features/shopping-toggle';
 import { useDebouncedValue } from '@/shared/lib/useDebouncedValue';
 import { Button } from '@/shared/ui/Button';
 import { Chip } from '@/shared/ui/Chip';
 import { Select } from '@/shared/ui/Select';
+import { useToast } from '@/shared/ui/Toast';
 import { linkButton } from '@/shared/ui/linkStyles';
 
 const SCOPES: RecipeScope[] = ['mine', 'received'];
@@ -33,6 +35,12 @@ export function RecipesBrowser() {
   const [query, setQuery] = useState(params.get('q') ?? '');
   const debounced = useDebouncedValue(query.trim());
   const inList = useShoppingMembership();
+  const toast = useToast();
+  const selection = useRecipeSelection();
+  const { stop: stopSelecting, clear: clearSelection } = selection;
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  // Ids deleted a moment ago: hidden at once (and left out of the counter) until the refetch confirms it.
+  const [removed, setRemoved] = useState<ReadonlySet<string>>(new Set());
 
   // Keep URL and filters in sync; any filter change returns to page 1.
   const update = (changes: Record<string, string | undefined>, resetPage = true) => {
@@ -71,19 +79,45 @@ export function RecipesBrowser() {
     });
   }, [currentData, tag]);
 
-  const recipes = data?.data ?? [];
+  // Switching tab leaves selection mode; any other change of the list only clears the ticks.
+  useEffect(() => {
+    stopSelecting();
+    setRemoved(new Set());
+  }, [scope, stopSelecting]);
+  useEffect(() => {
+    clearSelection();
+  }, [page, debounced, tag, sort, clearSelection]);
+
+  const allRecipes = data?.data ?? [];
+  const recipes = allRecipes.filter((r) => !removed.has(r.id));
   const meta = data?.meta;
+  const total = meta ? meta.total - (allRecipes.length - recipes.length) : 0;
+
+  // Deleting the last recipe of a later page leaves that page empty: step back to the last page that exists.
+  useEffect(() => {
+    if (!isFetching && data && data.data.length === 0 && page > 1) {
+      update({ page: String(Math.max(1, data.meta.totalPages)) }, false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, isFetching]);
+
+  const allSelected = recipes.length > 0 && recipes.every((r) => selection.has(r.id));
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className={`flex flex-col gap-6 ${selection.active ? 'pb-24' : ''}`}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-[32px] font-extrabold leading-10 text-ink">{t('recipes.title')}</h1>
           <p className="text-base text-ink-muted">
-            {meta && !isError ? t('home.recipesCount', { count: meta.total }) : t('recipes.subtitle')}
+            {meta && !isError ? t('home.recipesCount', { count: total }) : t('recipes.subtitle')}
           </p>
         </div>
-        <Link to="/recipes/new" className={linkButton.primary}>{t('home.addRecipe')}</Link>
+        <div className="flex flex-wrap gap-3">
+          {!selection.active && recipes.length > 0 && (
+            <Button variant="secondary" onClick={selection.start}>{t('recipes.bulk.select')}</Button>
+          )}
+          <Link to="/recipes/new" className={linkButton.primary}>{t('home.addRecipe')}</Link>
+        </div>
       </div>
 
       <div role="tablist" aria-label={t('recipes.title')} className="flex h-12 max-w-xl gap-1 rounded-r12 bg-card p-1">
@@ -164,6 +198,16 @@ export function RecipesBrowser() {
                   key={recipe.id}
                   recipe={recipe}
                   selected={listed}
+                  picked={selection.active && selection.has(recipe.id)}
+                  selectSlot={
+                    selection.active ? (
+                      <SelectCheckbox
+                        checked={selection.has(recipe.id)}
+                        onChange={() => selection.toggle(recipe.id)}
+                        label={t('recipes.bulk.pick', { title: recipe.title })}
+                      />
+                    ) : undefined
+                  }
                   showAuthor={scope !== 'mine'}
                   badge={listed ? <InListBadge /> : undefined}
                   photoAction={<ShoppingToggle recipeId={recipe.id} inList={listed} />}
@@ -181,6 +225,30 @@ export function RecipesBrowser() {
           </nav>
         )}
       </section>
+
+      {selection.active && (
+        <SelectionBar
+          scope={scope === 'received' ? 'received' : 'mine'}
+          count={selection.count}
+          allSelected={allSelected}
+          onToggleAll={() => (allSelected ? selection.clear() : selection.setAll(recipes.map((r) => r.id)))}
+          onCancel={selection.stop}
+          onDelete={() => setConfirmOpen(true)}
+        />
+      )}
+
+      <BulkDeleteDialog
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        scope={scope === 'received' ? 'received' : 'mine'}
+        ids={[...selection.ids]}
+        onDone={(ids, affected) => {
+          setRemoved((prev) => new Set([...prev, ...ids]));
+          setConfirmOpen(false);
+          selection.stop();
+          toast(t(scope === 'received' ? 'recipes.bulk.doneReceived' : 'recipes.bulk.doneMine', { count: affected }));
+        }}
+      />
     </div>
   );
 }

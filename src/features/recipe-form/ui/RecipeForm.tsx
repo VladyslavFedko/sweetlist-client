@@ -18,7 +18,6 @@ import { selectUser } from '@/entities/session';
 import { parseApiError } from '@/shared/api/errors';
 import { zodValidate } from '@/shared/lib/zodFormik';
 import { Button } from '@/shared/ui/Button';
-import { Segmented } from '@/shared/ui/Segmented';
 import { Select } from '@/shared/ui/Select';
 import { TextArea } from '@/shared/ui/TextArea';
 import { TextField } from '@/shared/ui/TextField';
@@ -68,6 +67,11 @@ export function RecipeForm({ recipe, onRequestPremium }: RecipeFormProps) {
     validate: zodValidate(recipeFormSchema, t),
     onSubmit: async (values) => {
       setFormError(null);
+      // Recipes exist only on the server: when offline, say so instead of pretending to save.
+      if (!navigator.onLine) {
+        setFormError(t('errors.NETWORK_ERROR'));
+        return;
+      }
       try {
         const payload = toPayload(values);
         const saved = recipe
@@ -319,23 +323,8 @@ export function RecipeForm({ recipe, onRequestPremium }: RecipeFormProps) {
           />
         </div>
 
-        {/* ---------------- storage + save column ---------------- */}
+        {/* ---------------- account + save column ---------------- */}
         <aside className="flex flex-col gap-6 lg:sticky lg:top-6">
-          <section className={card} aria-labelledby="sec-storage">
-            <h2 id="sec-storage" className={heading}>{t('editor.storage')}</h2>
-            <Segmented
-              label={t('editor.storage')}
-              value={values.storageMode}
-              options={[
-                { value: 'local', label: t('recipe.storage.local') },
-                { value: 'cloud', label: t('recipe.storage.cloud') },
-              ]}
-              onChange={(mode) => void setFieldValue('storageMode', mode)}
-            />
-            <p className="text-base text-ink">{t(`editor.storageSelected.${values.storageMode}`)}</p>
-            <p className={hint}>{t('editor.storageNote')}</p>
-          </section>
-
           {user && (
             <p className={hint}>
               {t(user.isPremium ? 'editor.accountPremium' : 'editor.account', { name: user.name })}

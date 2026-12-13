@@ -6,7 +6,6 @@ import type {
   RecipeDetail,
   RecipePayload,
   ServingsUnit,
-  StorageMode,
 } from '@/entities/recipe';
 import { parseDecimal } from '@/shared/lib/format';
 
@@ -27,7 +26,6 @@ export const recipeFormSchema = z.object({
     .min(1, 'validation.required')
     .refine((v) => /^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 1000, 'validation.servings'),
   servingsUnit: z.enum(SERVINGS_UNITS),
-  storageMode: z.enum(['local', 'cloud']),
   isPublished: z.boolean(),
   tags: z.array(z.string().trim().min(1).max(30)).max(10, 'validation.tooManyTags'),
   ingredients: z
@@ -59,7 +57,6 @@ export interface RecipeFormValues {
   restTimeMinutes: number;
   servings: string;
   servingsUnit: ServingsUnit;
-  storageMode: StorageMode;
   isPublished: boolean;
   tags: string[];
   ingredients: { name: string; quantity: string; unit: IngredientUnit; category: IngredientCategory }[];
@@ -82,7 +79,6 @@ export function emptyRecipeForm(): RecipeFormValues {
     restTimeMinutes: 0,
     servings: '4',
     servingsUnit: 'portions',
-    storageMode: 'cloud',
     isPublished: false,
     tags: [],
     ingredients: [emptyIngredient()],
@@ -98,7 +94,6 @@ export function toFormValues(recipe: RecipeDetail): RecipeFormValues {
     restTimeMinutes: recipe.restTimeMinutes,
     servings: String(recipe.servings),
     servingsUnit: recipe.servingsUnit,
-    storageMode: recipe.storageMode,
     isPublished: recipe.isPublished,
     tags: (recipe.tags ?? []).map((t) => t.name),
     ingredients: recipe.ingredients.map((i) => ({
@@ -119,7 +114,7 @@ export function toPayload(values: RecipeFormValues): RecipePayload {
     restTimeMinutes: values.restTimeMinutes,
     servings: Number(values.servings),
     servingsUnit: values.servingsUnit,
-    storageMode: values.storageMode,
+    storageMode: 'cloud', // recipes live in the cloud only
     isPublished: values.isPublished,
     tags: values.tags,
     ingredients: values.ingredients.map((i) => ({

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { LanguageSetting, StorageSetting, ThemeSetting } from '@/features/app-settings';
+import { LanguageSetting, ThemeSetting } from '@/features/app-settings';
 import { ProfileEditor, ProfileView } from '@/features/edit-profile';
+import { DeleteAccountCard } from '@/features/delete-account';
 import { PremiumCard } from '@/features/premium-membership';
 import { SignOutRow } from '@/features/sign-out';
 
@@ -15,9 +16,9 @@ export function ProfileSettings() {
       <div className="flex min-w-0 flex-col gap-4">
         <LanguageSetting />
         <ThemeSetting />
-        <StorageSetting />
         <PremiumCard />
         <SignOutRow />
+        <DeleteAccountCard />
       </div>
     </div>
   );
