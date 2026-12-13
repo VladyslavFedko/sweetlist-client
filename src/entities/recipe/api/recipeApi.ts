@@ -93,6 +93,19 @@ export const recipeApi = baseApi.injectEndpoints({
       invalidatesTags: (_r, _e, { id }) => [{ type: 'Shares', id }],
     }),
 
+    /**
+     * Multi-select delete. scope `mine` deletes the user's own recipes; `received` only removes the recipes
+     * shared with the user from their list (the authors' originals stay).
+     */
+    bulkDeleteRecipes: build.mutation<
+      { scope: 'mine' | 'received'; requested: number; affected: number },
+      { scope: 'mine' | 'received'; ids: string[] }
+    >({
+      query: (body) => ({ url: '/recipes/bulk-delete', method: 'POST', body }),
+      transformResponse: unwrap<{ scope: 'mine' | 'received'; requested: number; affected: number }>,
+      invalidatesTags: ['Recipe', 'Shopping'],
+    }),
+
     leaveShare: build.mutation<void, string>({
       query: (id) => ({ url: `/recipes/${id}/shares/me`, method: 'DELETE' }),
       invalidatesTags: ['Recipe'],
@@ -115,4 +128,5 @@ export const {
   useShareRecipeMutation,
   useRevokeShareMutation,
   useLeaveShareMutation,
+  useBulkDeleteRecipesMutation,
 } = recipeApi;
