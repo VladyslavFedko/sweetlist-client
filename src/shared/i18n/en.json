@@ -73,7 +73,8 @@
     "PAYMENTS_NOT_CONFIGURED": "Payments are temporarily unavailable. Please try again later.",
     "ALREADY_PREMIUM": "You already have an active subscription",
     "PAYMENT_PROVIDER_ERROR": "The payment provider did not respond. Please try again.",
-    "NO_SUBSCRIPTION": "No active subscription found"
+    "NO_SUBSCRIPTION": "No active subscription found",
+    "TEST_PAYMENTS_DISABLED": "Test payments are disabled"
   },
   "nav": {
     "home": "Home",
@@ -514,6 +515,12 @@
     "toCommunity": "To the community",
     "cancelTitle": "Payment cancelled",
     "cancelText": "You have not been charged. You can come back to Premium any time.",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "test": {
+      "title": "Test checkout",
+      "text": "This is a test environment: nothing is charged and no card is needed. Press the button to activate Premium.",
+      "plan": "Premium for 30 days",
+      "pay": "Pay (test)"
+    }
   }
 }

@@ -51,7 +51,8 @@ export interface RecipeSummary {
   storageMode: StorageMode;
   isPublished: boolean;
   tags?: RecipeTag[];
-  author?: RecipeAuthor;
+  /** `null` when the author deleted their account; the recipe itself is kept. */
+  author?: RecipeAuthor | null;
   access: RecipeAccess;
   createdAt: string;
   updatedAt: string;

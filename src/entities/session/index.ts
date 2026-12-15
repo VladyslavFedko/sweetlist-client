@@ -2,10 +2,17 @@ export { sessionReducer, setCredentials, logout, selectToken, selectUser } from 
 export {
   sessionApi,
   useGetMeQuery,
+  useLazyGetMeQuery,
   useUpdateMeMutation,
   useUploadAvatarMutation,
   useDeleteAvatarMutation,
-  useActivatePremiumMutation,
-  useCancelPremiumMutation,
+  useCreateCheckoutSessionMutation,
+  useSyncCheckoutSessionMutation,
+  useActivateTestPremiumMutation,
+  useCancelSubscriptionMutation,
+  useResumeSubscriptionMutation,
+  useDeleteAccountMutation,
 } from './api/sessionApi';
+export { useStartCheckout } from './lib/useStartCheckout';
+export type { UpdateMePayload } from './api/sessionApi';
 export type { User, AuthResult, Theme, UserLanguage } from './model/types';

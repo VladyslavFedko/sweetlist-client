@@ -11,7 +11,16 @@ interface SessionState {
 
 const initialState: SessionState = { token: tokenStorage.get(), user: null };
 
-const { getMe, updateMe, uploadAvatar, deleteAvatar, activatePremium, cancelPremium } = sessionApi.endpoints;
+const {
+  getMe,
+  updateMe,
+  uploadAvatar,
+  deleteAvatar,
+  syncCheckoutSession,
+  activateTestPremium,
+  cancelSubscription,
+  resumeSubscription,
+} = sessionApi.endpoints;
 
 const slice = createSlice({
   name: 'session',
@@ -34,8 +43,10 @@ const slice = createSlice({
         updateMe.matchFulfilled,
         uploadAvatar.matchFulfilled,
         deleteAvatar.matchFulfilled,
-        activatePremium.matchFulfilled,
-        cancelPremium.matchFulfilled,
+        syncCheckoutSession.matchFulfilled,
+        activateTestPremium.matchFulfilled,
+        cancelSubscription.matchFulfilled,
+        resumeSubscription.matchFulfilled,
       ),
       (state, { payload }) => {
         state.user = payload;

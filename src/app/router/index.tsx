@@ -3,6 +3,9 @@ import { LoginPage } from '@/pages/login';
 import { RegisterPage } from '@/pages/register';
 import { HomePage } from '@/pages/home';
 import { CommunityPage } from '@/pages/community';
+import { PaymentCancelPage } from '@/pages/payment-cancel';
+import { PaymentSuccessPage } from '@/pages/payment-success';
+import { PaymentTestCheckoutPage } from '@/pages/payment-test-checkout';
 import { ProfilePage } from '@/pages/profile';
 import { RecipesPage } from '@/pages/recipes';
 import { RecipeCreatePage } from '@/pages/recipe-create';
@@ -37,6 +40,9 @@ export const router = createBrowserRouter([
           { path: '/recipes/:id', element: <RecipeDetailsPage /> },
           { path: '/community', element: <CommunityPage /> },
           { path: '/profile', element: <ProfilePage /> },
+          { path: '/payment/test-checkout', element: <PaymentTestCheckoutPage /> },
+          { path: '/payment/success', element: <PaymentSuccessPage /> },
+          { path: '/payment/cancel', element: <PaymentCancelPage /> },
         ],
       },
     ],

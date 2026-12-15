@@ -2,20 +2,27 @@ import { Check, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { selectUser, useActivatePremiumMutation, useCancelPremiumMutation } from '@/entities/session';
+import {
+  selectUser,
+  useCancelSubscriptionMutation,
+  useResumeSubscriptionMutation,
+  useStartCheckout,
+} from '@/entities/session';
 import { useApiError } from '@/shared/lib/useApiError';
 import { Button } from '@/shared/ui/Button';
 import { Modal } from '@/shared/ui/Modal';
 import { SettingsSection } from '@/shared/ui/SettingsSection';
 import { useToast } from '@/shared/ui/Toast';
 
+/** Premium plan card: buy (Stripe Checkout), see the paid period, stop or resume renewal. */
 export function PremiumCard() {
   const { t, i18n } = useTranslation();
   const user = useSelector(selectUser);
   const toast = useToast();
   const apiError = useApiError();
-  const [activate, { isLoading: activating }] = useActivatePremiumMutation();
-  const [cancel, { isLoading: cancelling, error: cancelError, reset }] = useCancelPremiumMutation();
+  const checkout = useStartCheckout();
+  const [cancel, { isLoading: cancelling, error: cancelError, reset }] = useCancelSubscriptionMutation();
+  const [resume, { isLoading: resuming }] = useResumeSubscriptionMutation();
   const [askCancel, setAskCancel] = useState(false);
   if (!user) return null;
 
@@ -46,26 +53,43 @@ export function PremiumCard() {
 
       {user.isPremium ? (
         <>
-          {until && <p className="text-[13px] font-bold text-ink">{t('profile.premium.active', { date: until })}</p>}
-          <Button variant="secondary" fullWidth onClick={() => setAskCancel(true)}>
-            {t('profile.premium.cancel')}
-          </Button>
+          {until && (
+            <p className="text-[13px] font-bold text-ink">
+              {user.premiumCancelAtPeriodEnd
+                ? t('profile.premium.endsOn', { date: until })
+                : t('profile.premium.active', { date: until })}
+            </p>
+          )}
+          {!user.premiumCancelAtPeriodEnd && <p className="text-[13px] text-ink-muted">{t('profile.premium.renews')}</p>}
+
+          {user.premiumCancelAtPeriodEnd ? (
+            <Button
+              fullWidth
+              loading={resuming}
+              onClick={async () => {
+                try {
+                  await resume().unwrap();
+                  toast(t('profile.premium.resumed'));
+                } catch (err) {
+                  toast(apiError(err));
+                }
+              }}
+            >
+              {t('profile.premium.resume')}
+            </Button>
+          ) : (
+            <Button variant="secondary" fullWidth onClick={() => setAskCancel(true)}>
+              {t('profile.premium.cancel')}
+            </Button>
+          )}
         </>
       ) : (
-        <Button
-          fullWidth
-          loading={activating}
-          onClick={async () => {
-            try {
-              await activate().unwrap();
-              toast(t('profile.premium.activated'));
-            } catch (err) {
-              toast(apiError(err));
-            }
-          }}
-        >
-          {t('profile.premium.activate')}
-        </Button>
+        <>
+          <Button fullWidth loading={checkout.isStarting} onClick={() => void checkout.start()}>
+            {t('profile.premium.activate')}
+          </Button>
+          {checkout.error && <p role="alert" className="text-[13px] text-danger">{apiError(checkout.error)}</p>}
+        </>
       )}
 
       <Modal open={askCancel} onClose={closeDialog} title={t('profile.premium.cancelTitle')} widthClass="max-w-[440px]">

@@ -2,7 +2,7 @@ import { baseApi } from '@/shared/api/baseApi';
 import type { DataEnvelope } from '@/shared/api/baseApi';
 import type { User } from '../model/types';
 
-export type UpdateMePayload = Partial<Pick<User, 'name' | 'username' | 'email' | 'bio' | 'language' | 'theme' | 'cloudSyncEnabled'>>;
+export type UpdateMePayload = Partial<Pick<User, 'name' | 'username' | 'email' | 'bio' | 'language' | 'theme'>>;
 
 const unwrap = (res: DataEnvelope<User>) => res.data;
 
@@ -29,25 +29,50 @@ export const sessionApi = baseApi.injectEndpoints({
       query: () => ({ url: '/users/me/avatar', method: 'DELETE' }),
       transformResponse: unwrap,
     }),
-    /** Mocked on the backend (no payment provider): grants 30 days of Premium. */
-    activatePremium: build.mutation<User, void>({
-      query: () => ({ url: '/users/me/premium', method: 'POST' }),
+
+    // ---- Premium via Stripe Checkout ----
+    /** Starts a subscription checkout; the answer holds the hosted Stripe payment page URL. */
+    createCheckoutSession: build.mutation<{ url: string }, void>({
+      query: () => ({ url: '/payments/create-checkout-session', method: 'POST' }),
+      transformResponse: (res: DataEnvelope<{ url: string }>) => res.data,
+    }),
+    /** Confirms the `session_id` from the success redirect; the answer is the refreshed account. */
+    syncCheckoutSession: build.mutation<User, string>({
+      query: (sessionId) => ({ url: '/payments/sync-session', method: 'POST', body: { sessionId } }),
       transformResponse: unwrap,
       invalidatesTags: ['Recipe'],
     }),
-    cancelPremium: build.mutation<User, void>({
-      query: () => ({ url: '/users/me/premium', method: 'DELETE' }),
+    /** Development only (the server has no Stripe key): the built-in test checkout grants 30 days of Premium. */
+    activateTestPremium: build.mutation<User, void>({
+      query: () => ({ url: '/payments/test-activate', method: 'POST' }),
       transformResponse: unwrap,
-      invalidatesTags: ['Recipe'],
+    }),
+    cancelSubscription: build.mutation<User, void>({
+      query: () => ({ url: '/payments/cancel-subscription', method: 'POST' }),
+      transformResponse: unwrap,
+    }),
+    resumeSubscription: build.mutation<User, void>({
+      query: () => ({ url: '/payments/resume-subscription', method: 'POST' }),
+      transformResponse: unwrap,
+    }),
+
+    /** Deletes the account (password required). The user's recipes are kept by the backend. */
+    deleteAccount: build.mutation<void, { password: string }>({
+      query: (body) => ({ url: '/users/me', method: 'DELETE', body }),
     }),
   }),
 });
 
 export const {
   useGetMeQuery,
+  useLazyGetMeQuery,
   useUpdateMeMutation,
   useUploadAvatarMutation,
   useDeleteAvatarMutation,
-  useActivatePremiumMutation,
-  useCancelPremiumMutation,
+  useCreateCheckoutSessionMutation,
+  useSyncCheckoutSessionMutation,
+  useActivateTestPremiumMutation,
+  useCancelSubscriptionMutation,
+  useResumeSubscriptionMutation,
+  useDeleteAccountMutation,
 } = sessionApi;
