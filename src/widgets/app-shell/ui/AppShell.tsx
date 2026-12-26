@@ -12,7 +12,7 @@ import { Logo } from '@/shared/ui/Logo';
 
 const NAV: { to: string; key: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/', key: 'home', icon: Home, end: true },
-  { to: '/shopping', key: 'shopping', icon: ShoppingBasket },
+  { to: '/shopping', key: 'shoppingList', icon: ShoppingBasket },
   { to: '/recipes', key: 'recipes', icon: BookOpen },
   { to: '/community', key: 'community', icon: Users },
   { to: '/profile', key: 'profile', icon: UserRound },
