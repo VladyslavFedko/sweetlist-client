@@ -57,7 +57,8 @@
     "positiveNumber": "Enter a number greater than zero",
     "addIngredient": "Add at least one ingredient",
     "addStep": "Add at least one step",
-    "duration": "Enter a time, for example 1 h 30 min"
+    "duration": "Enter a time, for example 1 h 30 min",
+    "temperature": "Enter a whole number from 0 to 500"
   },
   "errors": {
     "EMAIL_TAKEN": "An account with this email already exists",
@@ -125,7 +126,8 @@
     "notFound": "Couldn’t load the recipe.",
     "by": "By {{name}}",
     "deletedAuthor": "Deleted user",
-    "authorLabel": "By"
+    "authorLabel": "By",
+    "temperature": "Temperature"
   },
   "time": {
     "hours": "{{count}} h",
@@ -304,7 +306,9 @@
     "savedToast": "Recipe saved",
     "breadcrumbCreate": "My recipes / Create",
     "breadcrumbEdit": "My recipes / Edit",
-    "back": "‹ Back to my recipes"
+    "back": "‹ Back to my recipes",
+    "temperature": "Temperature, °C",
+    "temperaturePlaceholder": "180"
   },
   "deleteRecipe": {
     "title": "Delete recipe?",

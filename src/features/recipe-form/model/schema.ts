@@ -20,6 +20,11 @@ export const recipeFormSchema = z.object({
   description: z.string().trim().max(1000, 'validation.max1000'),
   prepTimeMinutes: z.number().int().min(0).max(60 * 24 * 7, 'validation.timeTooLong'),
   restTimeMinutes: z.number().int().min(0).max(60 * 24 * 30, 'validation.timeTooLong'),
+  // Optional: an empty field means "no temperature" (a no-bake recipe). Whole °C, same bounds as the backend.
+  temperature: z
+    .string()
+    .trim()
+    .refine((v) => v === '' || (/^\d+$/.test(v) && Number(v) <= 500), 'validation.temperature'),
   servings: z
     .string()
     .trim()
@@ -55,6 +60,7 @@ export interface RecipeFormValues {
   description: string;
   prepTimeMinutes: number;
   restTimeMinutes: number;
+  temperature: string;
   servings: string;
   servingsUnit: ServingsUnit;
   isPublished: boolean;
@@ -77,6 +83,7 @@ export function emptyRecipeForm(): RecipeFormValues {
     description: '',
     prepTimeMinutes: 0,
     restTimeMinutes: 0,
+    temperature: '',
     servings: '4',
     servingsUnit: 'portions',
     isPublished: false,
@@ -92,6 +99,7 @@ export function toFormValues(recipe: RecipeDetail): RecipeFormValues {
     description: recipe.description,
     prepTimeMinutes: recipe.prepTimeMinutes,
     restTimeMinutes: recipe.restTimeMinutes,
+    temperature: recipe.temperatureCelsius == null ? '' : String(recipe.temperatureCelsius),
     servings: String(recipe.servings),
     servingsUnit: recipe.servingsUnit,
     isPublished: recipe.isPublished,
@@ -112,6 +120,7 @@ export function toPayload(values: RecipeFormValues): RecipePayload {
     description: values.description.trim(),
     prepTimeMinutes: values.prepTimeMinutes,
     restTimeMinutes: values.restTimeMinutes,
+    temperatureCelsius: values.temperature.trim() === '' ? null : Number(values.temperature),
     servings: Number(values.servings),
     servingsUnit: values.servingsUnit,
     storageMode: 'cloud', // recipes live in the cloud only

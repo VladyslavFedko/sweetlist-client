@@ -1,7 +1,7 @@
 import { ChefHat } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AuthorBadge, formatDuration } from '@/entities/recipe';
+import { AuthorBadge, formatDuration, formatTemperature } from '@/entities/recipe';
 import { assetUrl } from '@/shared/config/env';
 import type { CommunityRecipe } from '../model/types';
 import { RatingLine } from './RatingLine';
@@ -28,6 +28,7 @@ export function CommunityCard({ recipe, onOpen, action }: CommunityCardProps) {
           <h3 className="text-[18px] font-bold text-ink">{recipe.title}</h3>
           <p className="text-[13px] text-ink-muted">
             {formatDuration(recipe.prepTimeMinutes, t)} · {servings}
+            {recipe.temperatureCelsius != null && ` · ${formatTemperature(recipe.temperatureCelsius)}`}
           </p>
         </div>
       </div>

@@ -18,7 +18,7 @@ export {
   useLeaveShareMutation,
   useBulkDeleteRecipesMutation,
 } from './api/recipeApi';
-export { formatDuration, formatAmount } from './lib/format';
+export { formatDuration, formatAmount, formatTemperature } from './lib/format';
 export { INGREDIENT_UNITS, INGREDIENT_CATEGORIES, SERVINGS_UNITS } from './model/types';
 export type {
   Ingredient,

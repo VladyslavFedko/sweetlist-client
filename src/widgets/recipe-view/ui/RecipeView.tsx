@@ -1,7 +1,7 @@
-import { ChefHat, Timer, Users } from 'lucide-react';
+import { ChefHat, Thermometer, Timer, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AuthorBadge, formatAmount, formatDuration } from '@/entities/recipe';
+import { AuthorBadge, formatAmount, formatDuration, formatTemperature } from '@/entities/recipe';
 import type { RecipeDetail } from '@/entities/recipe';
 import { assetUrl } from '@/shared/config/env';
 import { TagPill } from '@/shared/ui/Chip';
@@ -36,6 +36,12 @@ export function RecipeView({ recipe, toolbar }: RecipeViewProps) {
 
           <ul className="flex flex-wrap gap-2 text-[13px] text-ink">
             <li className="inline-flex h-8 items-center gap-1.5 rounded-full bg-warm px-3"><Timer size={14} aria-hidden />{formatDuration(recipe.prepTimeMinutes, t)}</li>
+            {recipe.temperatureCelsius != null && (
+              <li className="inline-flex h-8 items-center gap-1.5 rounded-full bg-warm px-3" title={t('recipe.temperature')}>
+                <Thermometer size={14} aria-hidden />
+                {formatTemperature(recipe.temperatureCelsius)}
+              </li>
+            )}
             <li className="inline-flex h-8 items-center gap-1.5 rounded-full bg-warm px-3"><Users size={14} aria-hidden />{servings}</li>
           </ul>
 

@@ -46,6 +46,8 @@ export interface RecipeSummary {
   photoUrl: string | null;
   prepTimeMinutes: number;
   restTimeMinutes: number;
+  /** Cooking temperature in °C; null/absent when not specified. */
+  temperatureCelsius?: number | null;
   servings: number;
   servingsUnit: ServingsUnit;
   storageMode: StorageMode;
@@ -91,6 +93,7 @@ export interface RecipePayload {
   description: string;
   prepTimeMinutes: number;
   restTimeMinutes: number;
+  temperatureCelsius: number | null;
   servings: number;
   servingsUnit: ServingsUnit;
   storageMode: StorageMode;

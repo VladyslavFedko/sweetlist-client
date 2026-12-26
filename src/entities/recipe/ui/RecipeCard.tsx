@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { assetUrl } from '@/shared/config/env';
 import { TagPill } from '@/shared/ui/Chip';
-import { formatDuration } from '../lib/format';
+import { formatDuration, formatTemperature } from '../lib/format';
 import { AuthorBadge } from './AuthorBadge';
 import type { RecipeSummary } from '../model/types';
 
@@ -53,6 +53,7 @@ export function RecipeCard({ recipe, selected, picked, selectSlot, badge, photoA
         <h3 className="text-lg font-bold leading-normal text-ink">{recipe.title}</h3>
         <p className="text-[13px] text-ink-muted">
           {formatDuration(recipe.prepTimeMinutes, t)} · {servings}
+          {recipe.temperatureCelsius != null && ` · ${formatTemperature(recipe.temperatureCelsius)}`}
         </p>
       </div>
 

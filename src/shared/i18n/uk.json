@@ -57,7 +57,8 @@
     "positiveNumber": "Вкажіть число більше нуля",
     "addIngredient": "Додайте хоча б один інгредієнт",
     "addStep": "Додайте хоча б один крок",
-    "duration": "Вкажіть час, наприклад 1 год 30 хв"
+    "duration": "Вкажіть час, наприклад 1 год 30 хв",
+    "temperature": "Вкажіть ціле число від 0 до 500"
   },
   "errors": {
     "EMAIL_TAKEN": "Акаунт з такою поштою вже існує",
@@ -131,7 +132,8 @@
     "notFound": "Не вдалося завантажити рецепт.",
     "by": "Автор: {{name}}",
     "deletedAuthor": "Видалений користувач",
-    "authorLabel": "Автор:"
+    "authorLabel": "Автор:",
+    "temperature": "Температура"
   },
   "time": {
     "hours": "{{count}} год",
@@ -326,7 +328,9 @@
     "savedToast": "Рецепт збережено",
     "breadcrumbCreate": "Мої рецепти / Створення",
     "breadcrumbEdit": "Мої рецепти / Редагування",
-    "back": "‹ До моїх рецептів"
+    "back": "‹ До моїх рецептів",
+    "temperature": "Температура, °C",
+    "temperaturePlaceholder": "180"
   },
   "deleteRecipe": {
     "title": "Видалити рецепт?",

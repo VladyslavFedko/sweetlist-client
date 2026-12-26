@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGetCommunityRecipeQuery } from '@/entities/community';
 import type { RatingSummary } from '@/entities/community';
-import { AuthorBadge, formatAmount, formatDuration } from '@/entities/recipe';
+import { AuthorBadge, formatAmount, formatDuration, formatTemperature } from '@/entities/recipe';
 import { AddToMineButton } from '@/features/add-to-my-recipes';
 import { RecipeRatingBlock } from '@/features/rate-recipe';
 import { assetUrl } from '@/shared/config/env';
@@ -88,6 +88,7 @@ export function CommunityRecipeModal({ recipeId, onClose, onPatch, onPremiumRequ
 
               <p className="text-base text-ink">
                 {formatDuration(recipe.prepTimeMinutes, t)} · {t(`recipe.servings.${recipe.servingsUnit}`, { count: recipe.servings })}
+                {recipe.temperatureCelsius != null && ` · ${formatTemperature(recipe.temperatureCelsius)}`}
                 {recipe.ratingCount > 0 && (
                   <>
                     {' '}· <span className="text-accent-pressed">★</span> {formatNumber(recipe.ratingAverage, i18n.language)} ({recipe.ratingCount})

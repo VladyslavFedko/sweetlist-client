@@ -163,6 +163,13 @@ export function RecipeForm({ recipe, onRequestPremium }: RecipeFormProps) {
                   <option key={u} value={u}>{t(`editor.servingsUnits.${u}`)}</option>
                 ))}
               </Select>
+              <TextField
+                label={t('editor.temperature')}
+                placeholder={t('editor.temperaturePlaceholder')}
+                inputMode="numeric"
+                maxLength={3}
+                {...field('temperature')}
+              />
             </div>
             <TagsField
               label={t('editor.tags')}

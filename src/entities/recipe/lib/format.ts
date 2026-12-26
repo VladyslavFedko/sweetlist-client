@@ -12,6 +12,11 @@ export function formatDuration(totalMinutes: number, t: TFunction): string {
   return parts.join(' ');
 }
 
+/** 180 -> "180 °C" (the unit symbol is the same in both languages). */
+export function formatTemperature(celsius: number): string {
+  return `${celsius} °C`;
+}
+
 /** 500, 'g' -> "500 г". */
 export function formatAmount(quantity: number, unit: IngredientUnit, t: TFunction, locale: string): string {
   return `${formatNumber(quantity, locale)} ${t(`units.${unit}`)}`;
