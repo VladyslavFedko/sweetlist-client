@@ -52,7 +52,9 @@ export function AvailabilitySection({
 
   const savedPublished = recipe?.isPublished ?? false;
   // Someone whose Premium ended can still take a published recipe down.
-  const locked = !isPremium && !savedPublished;
+  // Added from the community: the user doesn't own it, so publishing is off the table whatever the plan is.
+  const copied = recipe?.copiedFromCommunity ?? false;
+  const locked = !isPremium && !savedPublished && !copied;
 
   const { data: stats } = useGetCommunityRecipeQuery(recipe?.id ?? '', { skip: !recipe || !savedPublished });
   const rating = stats ? { average: stats.ratingAverage, count: stats.ratingCount } : null;
@@ -69,6 +71,7 @@ export function AvailabilitySection({
   };
 
   const onToggle = (next: boolean) => {
+    if (copied) return;
     if (locked) return onRequestPremium();
     if (!next && savedPublished) return setAskUnpublish(true);
     onPublishChange(next);
@@ -105,7 +108,7 @@ export function AvailabilitySection({
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <p className={`text-[18px] leading-normal ${locked ? 'text-ink-muted' : 'text-ink'}`}>{t('availability.publishTitle')}</p>
+            <p className={`text-[18px] leading-normal ${locked || copied ? 'text-ink-muted' : 'text-ink'}`}>{t('availability.publishTitle')}</p>
             <div className="flex items-center gap-2">
               {locked && <Lock size={20} className="text-ink-muted" aria-hidden />}
               <PremiumBadge />
@@ -113,14 +116,15 @@ export function AvailabilitySection({
           </div>
           <Switch
             size="lg"
-            checked={locked ? false : publish}
+            checked={locked || copied ? false : publish}
             disabled={locked}
+            disabledReason={copied ? t('availability.copyTooltip') : undefined}
             label={t('availability.publishTitle')}
             onChange={onToggle}
           />
         </div>
 
-        <p className="text-base text-ink-muted">{t('availability.publishHint')}</p>
+        <p className="text-base text-ink-muted">{copied ? t('availability.copyNote') : t('availability.publishHint')}</p>
 
         {locked && (
           <Button className="self-start" onClick={onRequestPremium}>
@@ -128,7 +132,7 @@ export function AvailabilitySection({
           </Button>
         )}
 
-        {!locked && publish && (
+        {!locked && !copied && publish && (
           <TagsField
             tone="card"
             label={t('availability.categories')}
@@ -139,7 +143,7 @@ export function AvailabilitySection({
           />
         )}
 
-        {!locked && publish && (
+        {!locked && !copied && publish && (
           <span className={`${chip} self-start`}>
             {!savedPublished
               ? t('availability.pending')

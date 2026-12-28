@@ -62,6 +62,8 @@ export interface RecipeSummary {
 
 /** Recipe as returned by `GET /recipes/:id` (owners also receive `shareToken`). */
 export interface RecipeDetail extends RecipeSummary {
+  /** The recipe was added from the community: it belongs to the user's book but can't be published. Owner view only. */
+  copiedFromCommunity?: boolean;
   ingredients: Ingredient[];
   steps: RecipeStep[];
   shareToken?: string | null;

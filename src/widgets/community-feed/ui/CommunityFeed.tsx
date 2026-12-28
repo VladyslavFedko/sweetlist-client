@@ -52,7 +52,7 @@ export function CommunityFeed({ openId, onOpenChange }: CommunityFeedProps) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('community.searchPlaceholder')}
             aria-label={t('community.searchPlaceholder')}
-            className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-muted [&::-webkit-search-cancel-button]:hidden"
+            className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-muted focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button

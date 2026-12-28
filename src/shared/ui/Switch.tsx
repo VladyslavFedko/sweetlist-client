@@ -3,12 +3,17 @@ interface SwitchProps {
   onChange: (checked: boolean) => void;
   label: string;
   disabled?: boolean;
+  /**
+   * The switch is locked and this text says why: shown as a tooltip and exposed to assistive technology.
+   * Unlike `disabled`, the control stays focusable so the reason can be reached from the keyboard.
+   */
+  disabledReason?: string;
   /** `md` 44×26 (settings), `lg` 48×28 (recipe availability). */
   size?: 'md' | 'lg';
 }
 
 /** Toggle from the design: orange track, dark knob. */
-export function Switch({ checked, onChange, label, disabled, size = 'md' }: SwitchProps) {
+export function Switch({ checked, onChange, label, disabled, disabledReason, size = 'md' }: SwitchProps) {
   const lg = size === 'lg';
   return (
     <button
@@ -17,9 +22,14 @@ export function Switch({ checked, onChange, label, disabled, size = 'md' }: Swit
       aria-checked={checked}
       aria-label={label}
       disabled={disabled}
-      onClick={() => onChange(!checked)}
+      aria-disabled={disabledReason ? true : undefined}
+      title={disabledReason}
+      onClick={() => {
+        if (!disabledReason) onChange(!checked);
+      }}
       className={[
         'relative shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-55',
+        disabledReason ? 'cursor-not-allowed opacity-55' : '',
         lg ? 'h-7 w-12' : 'h-[26px] w-11',
         checked ? 'bg-accent' : 'bg-line',
       ].join(' ')}

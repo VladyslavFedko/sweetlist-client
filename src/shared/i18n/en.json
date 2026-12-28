@@ -75,7 +75,8 @@
     "ALREADY_PREMIUM": "You already have an active subscription",
     "PAYMENT_PROVIDER_ERROR": "The payment provider did not respond. Please try again.",
     "NO_SUBSCRIPTION": "No active subscription found",
-    "TEST_PAYMENTS_DISABLED": "Test payments are disabled"
+    "TEST_PAYMENTS_DISABLED": "Test payments are disabled",
+    "CANNOT_PUBLISH_COPY": "You can’t publish a recipe you don’t own"
   },
   "nav": {
     "home": "Home",
@@ -505,7 +506,9 @@
     "unpublished": "Recipe unpublished",
     "unpublishTitle": "Unpublish this recipe?",
     "unpublishText": "The recipe will disappear from the community but stay in your recipes.",
-    "ratingSummary": "{{avg}}★ · {{ratings}}"
+    "ratingSummary": "{{avg}}★ · {{ratings}}",
+    "copyTooltip": "You can’t publish a recipe you don’t own",
+    "copyNote": "This recipe was added from the community, so only its original author can publish it."
   },
   "payment": {
     "checking": "Confirming your payment…",
